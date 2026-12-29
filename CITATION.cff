@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Toki Digital Human Studio in your work, please cite this software."
+type: software
+title: Toki Digital Human Studio
+authors:
+  - family-names: Toki
+    affiliation: TokiQuantLab
+    website: https://github.com/TokiQuantLab
+version: "0.1.0"
+date-released: 2026-12-29
+repository-code: https://github.com/TokiQuantLab/toki-digital-human
+url: https://github.com/TokiQuantLab/toki-digital-human
+license: MIT
+abstract: >-
+  Toki Digital Human Studio (Toki 数字人工作室) is a self-hosted application
+  that turns a script, a reference voice and a video clip into an MP4
+  talking-head video. It supports speech synthesis with VoxCPM2, lip sync
+  with HeyGem, WAV export and a local HTTP API.
+keywords:
+  - digital human
+  - talking head
+  - text-to-speech
+  - voice cloning
+  - lip sync
+  - VoxCPM2
+  - HeyGem

@@ -1,0 +1,41 @@
+name: digital-human-local
+services:
+  heygem:
+    image: guiji2025/duix.avatar@sha256:1970424d219cbb6aebc7566f069041f057ccad618a395139dce002e1fb25d5ed
+    container_name: digital-human-local-heygem
+    # Explicit compose stop (TTS / idle VRAM release) must stay stopped.
+    restart: "on-failure:3"
+    runtime: nvidia
+    shm_size: '4g'
+    volumes:
+      - type: bind
+        source: ${DIGITAL_HUMAN_HOME:?Use the launcher}/data/face2face
+        target: /code/data
+      - type: bind
+        source: ${DIGITAL_HUMAN_RENDER_TEMP:?Use the launcher}
+        target: /code/data/temp
+    environment:
+      NVIDIA_VISIBLE_DEVICES: '0'
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,video
+      PYTORCH_CUDA_ALLOC_CONF: max_split_size_mb:512
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    ports:
+      - '127.0.0.1:8383:8383'
+    command: python /code/app_local.py
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request; r=json.load(urllib.request.urlopen('http://127.0.0.1:8383/easy/query?code=health',timeout=5)); assert r.get('code') in (10000,10002,10003,10004,9999)"]
+      interval: 30s
+      timeout: 8s
+      start_period: 180s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'

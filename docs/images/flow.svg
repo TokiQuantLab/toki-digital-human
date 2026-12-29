@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="272" viewBox="0 0 952 272" role="img" aria-labelledby="title desc">
+  <title id="title">从文稿到成片 · Script to video</title>
+  <desc id="desc">VoxCPM2, audio checks and a WAV. The avatar and WAV continue to lip sync, review and MP4.</desc>
+  <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path fill="none" stroke="#1b2438" d="M0 24V0H24"/></pattern></defs>
+  <rect width="100%" height="100%" rx="14" fill="#0b101e"/>
+  <rect width="100%" height="100%" rx="14" fill="url(#grid)"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <text x="22" y="28" font-size="15" font-weight="700" fill="#7ceaf1" xml:space="preserve">01   配音   /   VOICE</text>
+    <g transform="translate(21 41)">
+      <rect x=".5" y=".5" width="201" height="77" rx="9" stroke="#394565" fill="#14253a"/>
+      <path fill-rule="evenodd" fill="#7ceaf1" transform="translate(15 23) scale(2)" d="M1 3h6v2H3v8h8V9h2v6H1zM5 9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h2v1h1v2h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H5z"/>
+      <text x="59" y="34" fill="#f5f7fd" font-size="20" font-weight="700">文稿 + 声音</text>
+      <text x="59" y="56" fill="#c1cbe1" font-size="16">Script + voice</text>
+    </g>
+    <path fill="none" stroke="#7ceaf1" stroke-width="2" d="M226 80H248V80"/><path fill="#7ceaf1" transform="translate(254 80) rotate(0)" d="M-8 -5h3v2h2v2h2v2h-2v2h-2v2h-3V2h-3v-4h3z"/>
+    <g transform="translate(257 41)">
+      <rect x=".5" y=".5" width="201" height="77" rx="9" stroke="#394565" fill="#14253a"/>
+      <path fill-rule="evenodd" fill="#7ceaf1" transform="translate(15 23) scale(2)" d="M6 1h4v1h1v6h-1v1H6V8H5V2h1zm1 2v4h2V3zM2 6h2v3h1v1h6V9h1V6h2v4h-1v1h-1v1H9v1h2v2H5v-2h2v-1H4v-1H3v-1H2z"/>
+      <text x="59" y="34" fill="#f5f7fd" font-size="20" font-weight="700">VoxCPM2</text>
+      <text x="59" y="56" fill="#c1cbe1" font-size="16">配音 · Speech</text>
+    </g>
+    <path fill="none" stroke="#7ceaf1" stroke-width="2" d="M462 80H484V80"/><path fill="#7ceaf1" transform="translate(490 80) rotate(0)" d="M-8 -5h3v2h2v2h2v2h-2v2h-2v2h-3V2h-3v-4h3z"/>
+    <g transform="translate(493 41)">
+      <rect x=".5" y=".5" width="201" height="77" rx="9" stroke="#394565" fill="#14253a"/>
+      <path fill-rule="evenodd" fill="#7ceaf1" transform="translate(15 23) scale(2)" d="M1 4h3V2h2v2h9v2H6v2H4V6H1zm0 6h9V8h2v2h3v2h-3v2h-2v-2H1z"/>
+      <text x="59" y="34" fill="#f5f7fd" font-size="20" font-weight="700">降噪与核对</text>
+      <text x="59" y="56" fill="#c1cbe1" font-size="16">Clean &amp; check</text>
+    </g>
+    <path fill="none" stroke="#7ceaf1" stroke-width="2" d="M698 80H720V80"/><path fill="#7ceaf1" transform="translate(726 80) rotate(0)" d="M-8 -5h3v2h2v2h2v2h-2v2h-2v2h-3V2h-3v-4h3z"/>
+    <g transform="translate(729 41)">
+      <rect x=".5" y=".5" width="201" height="77" rx="9" stroke="#7ceaf1" fill="#14253a"/>
+      <path fill-rule="evenodd" fill="#7ceaf1" transform="translate(15 23) scale(2)" d="M1 7h2v3H1zm3-3h2v8H4zm3-3h2v14H7zm3 4h2v7h-2zm3 1h2v4h-2z"/>
+      <text x="59" y="34" fill="#f5f7fd" font-size="20" font-weight="700">WAV</text>
+      <text x="59" y="56" fill="#c1cbe1" font-size="16">音频 · Audio</text>
+    </g>
+    <text x="22" y="158" font-size="15" font-weight="700" fill="#c9aeff" xml:space="preserve">02   视频   /   VIDEO</text>
+    <g transform="translate(21 171)">
+      <rect x=".5" y=".5" width="201" height="77" rx="9" stroke="#394565" fill="#1d1c38"/>
+      <path fill-rule="evenodd" fill="#c9aeff" transform="translate(15 23) scale(2)" d="M5 1h6v1h1v1h1v4h-1v1h-1v1H5V8H4V7H3V3h1V2h1zm0 4v2h1v1h4V7h1V4H9v1zM4 10h8v1h2v2h1v2h-2v-2h-2v-1H5v1H3v2H1v-2h1v-2h2z"/>
+      <text x="59" y="34" fill="#f5f7fd" font-size="20" font-weight="700">形象 + WAV</text>
+      <text x="59" y="56" fill="#c1cbe1" font-size="16">Avatar + audio</text>
+    </g>
+    <path fill="none" stroke="#c9aeff" stroke-width="2" d="M226 210H248V210"/><path fill="#c9aeff" transform="translate(254 210) rotate(0)" d="M-8 -5h3v2h2v2h2v2h-2v2h-2v2h-3V2h-3v-4h3z"/>
+    <g transform="translate(257 171)">
+      <rect x=".5" y=".5" width="201" height="77" rx="9" stroke="#394565" fill="#1d1c38"/>
+      <path fill-rule="evenodd" fill="#c9aeff" transform="translate(15 23) scale(2)" d="M1 2h14v12H1zm3 2v8h8V4zM2 4h1v1H2zm0 3h1v1H2zm0 3h1v1H2zm11-6h1v1h-1zm0 3h1v1h-1zm0 3h1v1h-1zM6 5h2v1h1v1h1v2H9v1H8v1H6z"/>
+      <text x="59" y="34" fill="#f5f7fd" font-size="20" font-weight="700">HeyGem</text>
+      <text x="59" y="56" fill="#c1cbe1" font-size="16">口型 · Lip sync</text>
+    </g>
+    <path fill="none" stroke="#c9aeff" stroke-width="2" d="M462 210H484V210"/><path fill="#c9aeff" transform="translate(490 210) rotate(0)" d="M-8 -5h3v2h2v2h2v2h-2v2h-2v2h-3V2h-3v-4h3z"/>
+    <g transform="translate(493 171)">
+      <rect x=".5" y=".5" width="201" height="77" rx="9" stroke="#394565" fill="#1d1c38"/>
+      <path fill-rule="evenodd" fill="#c9aeff" transform="translate(15 23) scale(2)" d="M1 2h14v10H9v1h3v2H4v-2h3v-1H1zm2 2v6h10V4z"/>
+      <text x="59" y="34" fill="#f5f7fd" font-size="20" font-weight="700">音画检查</text>
+      <text x="59" y="56" fill="#c1cbe1" font-size="16">A/V check</text>
+    </g>
+    <path fill="none" stroke="#c9aeff" stroke-width="2" d="M698 210H720V210"/><path fill="#c9aeff" transform="translate(726 210) rotate(0)" d="M-8 -5h3v2h2v2h2v2h-2v2h-2v2h-3V2h-3v-4h3z"/>
+    <g transform="translate(729 171)">
+      <rect x=".5" y=".5" width="201" height="77" rx="9" stroke="#d8ff3e" fill="#d8ff3e"/>
+      <path fill-rule="evenodd" fill="#102130" transform="translate(15 23) scale(2)" d="M1 3h14v3H1zM1 7h14v7H1zm2 2v3h10V9zM5 2h2v2H5zm5 0h2v2h-2z"/>
+      <text x="59" y="34" fill="#102130" font-size="20" font-weight="700">MP4</text>
+      <text x="59" y="56" fill="#102130" font-size="16">成片 · Video</text>
+    </g>
+  </g>
+</svg>

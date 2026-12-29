@@ -1,0 +1,2831 @@
+<!doctype html>
+<html lang="zh-CN" class="tq-night" data-page="studio">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toki 数字人工作室</title>
+    <meta name="referrer" content="same-origin">
+    <link rel="icon" type="image/png" href="/static/logo.png" />
+    <link rel="apple-touch-icon" href="/static/logo.png" />
+    <link rel="stylesheet" href="/static/brand.css?v=night-20261229" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top tq-panorama tq-motion">
+        <span class="tq-train" aria-hidden="true"></span>
+        <a class="brand-home" href="/" aria-label="Toki 数字人工作室首页">
+          <img class="brand-logo" src="/static/logo.png" width="58" height="58" alt="TokiQuantLab" />
+          <div>
+            <span class="eyebrow">TokiQuantLab</span>
+            <h1 class="brand">Toki 数字人工作室</h1>
+          </div>
+        </a>
+        <div class="station" id="station" data-status="connecting">
+          <span class="meter" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          <span id="station-label">连接中</span>
+        </div>
+      </header>
+      <div class="toolbar">
+        <nav class="nav" role="tablist" aria-label="工作室页面">
+          <button
+            id="tab-studio"
+            type="button"
+            role="tab"
+            data-page="studio"
+            aria-controls="page-studio"
+            aria-selected="true"
+          >
+            <svg
+              class="pixel-icon"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+              focusable="false"
+              fill="currentColor"
+              fill-rule="evenodd"
+              shape-rendering="crispEdges"
+            >
+              <path d="M1 3h14v3H1zM1 7h14v7H1zm2 2v3h10V9zM5 2h2v2H5zm5 0h2v2h-2z" />
+            </svg>
+            创作工作台
+          </button>
+          <button
+            id="tab-voices"
+            type="button"
+            role="tab"
+            data-page="voices"
+            aria-controls="page-voices"
+            aria-selected="false"
+          >
+            <svg
+              class="pixel-icon"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+              focusable="false"
+              fill="currentColor"
+              fill-rule="evenodd"
+              shape-rendering="crispEdges"
+            >
+              <path d="M1 7h2v3H1zm3-3h2v8H4zm3-3h2v14H7zm3 4h2v7h-2zm3 1h2v4h-2z" />
+            </svg>
+            我的声音
+            <span class="count" id="voice-count">0</span>
+          </button>
+          <button
+            id="tab-avatars"
+            type="button"
+            role="tab"
+            data-page="avatars"
+            aria-controls="page-avatars"
+            aria-selected="false"
+          >
+            <svg
+              class="pixel-icon"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+              focusable="false"
+              fill="currentColor"
+              fill-rule="evenodd"
+              shape-rendering="crispEdges"
+            >
+              <path
+                d="M5 1h6v1h1v1h1v4h-1v1h-1v1H5V8H4V7H3V3h1V2h1zm0 4v2h1v1h4V7h1V4H9v1zM4 10h8v1h2v2h1v2h-2v-2h-2v-1H5v1H3v2H1v-2h1v-2h2z"
+              />
+            </svg>
+            我的数字人
+            <span class="count" id="avatar-count">0</span>
+          </button>
+        </nav>
+        <aside class="tools">
+          <button type="button" id="open-help" class="tool-button" aria-label="设置与帮助" title="设置与帮助">
+            <svg
+              class="pixel-icon"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+              focusable="false"
+              fill="currentColor"
+              fill-rule="evenodd"
+              shape-rendering="crispEdges"
+            >
+              <path
+                d="M6 1h4v2h2V2h2v2h-1v2h2v4h-2v2h1v2h-2v-1h-2v2H6v-2H4v1H2v-2h1v-2H1V6h2V4H2V2h2v1h2zm0 4v1H5v4h1v1h4v-1h1V6h-1V5zM7 7h2v2H7z"
+              />
+            </svg>
+            <span>设置与帮助</span>
+          </button>
+          <div id="remote-access" class="account-tools hidden" aria-label="登录状态">
+            <form action="/auth/logout" method="post">
+              <button type="submit" class="tool-button" aria-label="退出登录" title="退出登录">
+                <svg
+                  class="pixel-icon"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  focusable="false"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                >
+                  <path d="M1 1h8v2H3v10h6v2H1zM6 7h6V6h-2V4h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2v-2h2V9H6z" />
+                </svg>
+                <span>退出登录</span>
+              </button>
+            </form>
+          </div>
+        </aside>
+      </div>
+      <div id="library-error" class="error hidden" role="alert"></div>
+      <section id="page-studio" role="tabpanel" aria-labelledby="tab-studio">
+        <div class="grid">
+          <section class="card studio-card">
+            <div class="card-head">
+              <h2>
+                <svg
+                  class="pixel-icon"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  focusable="false"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                >
+                  <path
+                    d="M1 3h6v2H3v8h8V9h2v6H1zM5 9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h2v1h1v2h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H5z"
+                  />
+                </svg>
+                开始创作
+              </h2>
+              <div role="group" class="source-switch" aria-label="素材来源">
+                <button type="button" class="source-button" data-source="library" aria-pressed="true">
+                  我的档案
+                </button>
+                <button type="button" class="source-button" data-source="temporary" aria-pressed="false">
+                  临时上传
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="tabs" role="group" aria-label="生成模式">
+                <button class="tab" type="button" data-mode="pipeline" aria-pressed="true">
+                  <svg
+                    class="pixel-icon"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    focusable="false"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    shape-rendering="crispEdges"
+                  >
+                    <path
+                      d="M1 2h14v12H1zm3 2v8h8V4zM2 4h1v1H2zm0 3h1v1H2zm0 3h1v1H2zm11-6h1v1h-1zm0 3h1v1h-1zm0 3h1v1h-1zM6 5h2v1h1v1h1v2H9v1H8v1H6z"
+                    />
+                  </svg>
+                  文本转视频
+                </button>
+                <button class="tab" type="button" data-mode="tts" aria-pressed="false">
+                  <svg
+                    class="pixel-icon"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    focusable="false"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    shape-rendering="crispEdges"
+                  >
+                    <path d="M1 7h2v3H1zm3-3h2v8H4zm3-3h2v14H7zm3 4h2v7h-2zm3 1h2v4h-2z" />
+                  </svg>
+                  仅生成语音
+                </button>
+                <button class="tab" type="button" data-mode="video" aria-pressed="false">
+                  <svg
+                    class="pixel-icon"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    focusable="false"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    shape-rendering="crispEdges"
+                  >
+                    <path d="M3 2h2v1h2v1h2v1h2v1h2v1h1v2h-1v1h-2v1H9v1H7v1H5v1H3z" />
+                  </svg>
+                  音频转视频
+                </button>
+              </div>
+              <form id="create-form">
+                <div class="selections">
+                  <div id="saved-avatar-field" class="field">
+                    <div class="field-heading">
+                      <label class="label" for="avatar-select">数字人</label>
+                      <button
+                        type="button"
+                        class="link-button"
+                        aria-label="管理或新建数字人"
+                        data-goto="avatars"
+                      >
+                        管理 / 新建
+                      </button>
+                    </div>
+                    <div class="avatar-choice">
+                      <select id="avatar-select">
+                        <option value="">请先创建数字人</option>
+                      </select>
+                      <div id="avatar-summary" class="selection-summary hidden">
+                        <img id="avatar-summary-image" class="hidden" alt="" />
+                        <div class="sr-only">
+                          <span id="avatar-summary-name"></span>
+                          <span id="avatar-summary-hint"></span>
+                        </div>
+                      </div>
+                    </div>
+                    <p id="avatar-empty-hint" class="hint hidden">先保存一段出镜视频。</p>
+                  </div>
+                  <div id="saved-voice-field" class="field">
+                    <div class="field-heading">
+                      <label class="label" for="voice-select">声音</label>
+                      <button
+                        type="button"
+                        class="link-button"
+                        aria-label="管理或新建声音"
+                        data-goto="voices"
+                      >
+                        管理 / 新建
+                      </button>
+                    </div>
+                    <select id="voice-select" aria-describedby="selected-voice-hint">
+                      <option value="">默认声音</option>
+                    </select>
+                    <p id="selected-voice-hint" class="hint sr-only"></p>
+                  </div>
+                </div>
+                <div class="temporary-files">
+                  <div id="video-field" class="field hidden">
+                    <label class="label" for="video">出镜视频</label>
+                    <label class="upload" for="video">
+                      <svg
+                        class="pixel-icon"
+                        viewBox="0 0 16 16"
+                        aria-hidden="true"
+                        focusable="false"
+                        fill="currentColor"
+                        fill-rule="evenodd"
+                        shape-rendering="crispEdges"
+                      >
+                        <path d="M7 1h2v2h2v2h2v2h-2V6H9v5H7V6H5v1H3V5h2V3h2zM1 10h2v3h10v-3h2v5H1z" />
+                      </svg>
+                      <span class="upload-title">选择或拖入视频</span>
+                      <span class="upload-size">MP4 · ≤ 1 GiB</span>
+                      <span id="video-name" class="upload-name"></span>
+                      <input type="file" id="video" accept=".mp4,video/mp4" />
+                    </label>
+                  </div>
+                  <div id="audio-field" class="field hidden">
+                    <label class="label" for="audio">驱动音频</label>
+                    <label class="upload" for="audio">
+                      <svg
+                        class="pixel-icon"
+                        viewBox="0 0 16 16"
+                        aria-hidden="true"
+                        focusable="false"
+                        fill="currentColor"
+                        fill-rule="evenodd"
+                        shape-rendering="crispEdges"
+                      >
+                        <path d="M1 7h2v3H1zm3-3h2v8H4zm3-3h2v14H7zm3 4h2v7h-2zm3 1h2v4h-2z" />
+                      </svg>
+                      <span class="upload-title">选择或拖入配音</span>
+                      <span class="upload-size">WAV · ≤ 200 MiB</span>
+                      <span id="audio-name" class="upload-name"></span>
+                      <input type="file" id="audio" accept=".wav,audio/wav" />
+                    </label>
+                  </div>
+                </div>
+                <div id="text-field" class="field">
+                  <div class="field-heading">
+                    <label class="label" for="text">口播文稿</label>
+                    <div class="text-tools">
+                      <button type="button" id="use-example" class="link-button">填入示例</button>
+                      <span id="counter" class="counter">0 / 20000</span>
+                    </div>
+                  </div>
+                  <textarea
+                    id="text"
+                    name="text"
+                    placeholder="输入希望数字人说的话…"
+                    aria-describedby="counter"
+                  ></textarea>
+                </div>
+                <div id="reference-field" class="field hidden">
+                  <details class="reference">
+                    <summary>
+                      <svg
+                        class="pixel-icon"
+                        viewBox="0 0 16 16"
+                        aria-hidden="true"
+                        focusable="false"
+                        fill="currentColor"
+                        fill-rule="evenodd"
+                        shape-rendering="crispEdges"
+                      >
+                        <path
+                          d="M6 1h4v1h1v6h-1v1H6V8H5V2h1zm1 2v4h2V3zM2 6h2v3h1v1h6V9h1V6h2v4h-1v1h-1v1H9v1h2v2H5v-2h2v-1H4v-1H3v-1H2z"
+                        />
+                      </svg>
+                      参考录音
+                      <span class="optional">可选</span>
+                    </summary>
+                    <div class="reference-body">
+                      <label class="upload" for="reference-audio">
+                        <svg
+                          class="pixel-icon"
+                          viewBox="0 0 16 16"
+                          aria-hidden="true"
+                          focusable="false"
+                          fill="currentColor"
+                          fill-rule="evenodd"
+                          shape-rendering="crispEdges"
+                        >
+                          <path d="M7 1h2v2h2v2h2v2h-2V6H9v5H7V6H5v1H3V5h2V3h2zM1 10h2v3h10v-3h2v5H1z" />
+                        </svg>
+                        <span class="upload-title">上传参考录音 · WAV</span>
+                        <span id="reference-audio-name" class="upload-name"></span>
+                        <input type="file" id="reference-audio" accept=".wav,audio/wav" />
+                      </label>
+                      <div class="field">
+                        <label class="label" for="prompt-text">
+                          录音逐字稿
+                          <span class="optional">可选</span>
+                        </label>
+                        <textarea
+                          id="prompt-text"
+                          class="small"
+                          maxlength="500"
+                          placeholder="填写口播风格时请留空。"
+                        ></textarea>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+                <div id="style-field" class="field hidden">
+                  <details class="reference" id="style-options">
+                    <summary>
+                      <svg
+                        class="pixel-icon"
+                        viewBox="0 0 16 16"
+                        aria-hidden="true"
+                        focusable="false"
+                        fill="currentColor"
+                        fill-rule="evenodd"
+                        shape-rendering="crispEdges"
+                      >
+                        <path d="M1 4h3V2h2v2h9v2H6v2H4V6H1zm0 6h9V8h2v2h3v2h-3v2h-2v-2H1z" />
+                      </svg>
+                      口播风格
+                      <span class="optional" id="style-status">可选</span>
+                    </summary>
+                    <div class="reference-body">
+                      <label class="label" for="style-prompt">
+                        语气与语速
+                        <span id="style-count" class="counter">0 / 120</span>
+                      </label>
+                      <input
+                        id="style-prompt"
+                        type="text"
+                        autocomplete="off"
+                        aria-describedby="style-hint"
+                        placeholder="例如，语速稍慢，像在和朋友聊天"
+                      />
+                      <p class="hint" id="style-hint">
+                        写一行，不加括号。使用风格时只参考音色，请留空临时录音逐字稿。
+                      </p>
+                    </div>
+                  </details>
+                </div>
+                <div id="form-error" class="error hidden" role="alert"></div>
+                <button id="generate" type="submit" class="generate">
+                  <svg
+                    class="pixel-icon"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    focusable="false"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    shape-rendering="crispEdges"
+                  >
+                    <path d="M3 2h2v1h2v1h2v1h2v1h2v1h1v2h-1v1h-2v1H9v1H7v1H5v1H3z" />
+                  </svg>
+                  <span id="generate-label">生成数字人视频</span>
+                </button>
+                <button id="demo-button" type="button" class="view-button hidden">使用官方示例视频</button>
+              </form>
+            </div>
+          </section>
+          <div class="results">
+            <section
+              class="card result-card"
+              id="result"
+              data-status="idle"
+              tabindex="-1"
+              aria-labelledby="result-heading"
+            >
+              <div class="card-head">
+                <h2 id="result-heading">
+                  <svg
+                    class="pixel-icon"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    focusable="false"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    shape-rendering="crispEdges"
+                  >
+                    <path d="M1 2h14v10H9v1h3v2H4v-2h3v-1H1zm2 2v6h10V4z" />
+                  </svg>
+                  生成结果
+                </h2>
+                <div class="status-head" role="status" aria-atomic="true">
+                  <span id="status-dot" class="dot"></span>
+                  <span id="status-text">等待创作</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="preview">
+                  <div id="preview-empty" class="preview-empty">
+                    <div class="booth tq-motion" aria-hidden="true">
+                      <div class="booth-window"></div>
+                      <svg viewBox="0 0 200 82" fill="#171732" shape-rendering="crispEdges">
+                        <!-- Studio window, sill and reflected lights -->
+                        <path d="M35 4H165V58H35ZM39 8V53H161V8Z" fill="#474371" fill-rule="evenodd" />
+                        <path d="M36 5H164V57H36ZM39 8V53H161V8Z" fill="#1c1c42" fill-rule="evenodd" />
+                        <path
+                          d="M39 8H161V10H39ZM39 9H41V52H39ZM42 31H157V32H42Z"
+                          fill="#2c2859"
+                          opacity=".85"
+                        />
+                        <path d="M67 7H70V53H67ZM130 7H133V53H130ZM38 31H162V33H38Z" fill="#151931" />
+                        <path d="M68 33H69V49H68ZM130 32H131V47H130ZM38 30H162V31H38Z" fill="#946ec2" />
+                        <path d="M35 53H165V55H35ZM39 7H161V8H39Z" fill="#bb98ef" />
+                        <path d="M32 55H168V58H32ZM38 58H162V68H38Z" fill="#282448" />
+                        <path d="M31 55H54V56H31ZM146 55H168V56H146Z" fill="#6f618f" />
+                        <!-- Desk riser, shelves, keyboard and near-field monitors -->
+                        <path d="M15 65H185V71H15ZM24 71H29V80H24ZM171 71H176V80H171Z" fill="#17152f" />
+                        <path d="M13 65H187V68H13ZM23 71H25V79H23ZM171 71H173V79H171Z" fill="#665489" />
+                        <path d="M15 65H185V66H15ZM25 69H175V70H25Z" fill="#bf89b8" />
+                        <path d="M39 61H159V65H39ZM83 53H96V62H83Z" fill="#201e41" />
+                        <path d="M81 60H98V61H81ZM43 61H147V62H43Z" fill="#736599" />
+                        <g id="monitor">
+                          <path d="M61 30H117V32H119V56H117V58H61V56H59V32H61Z" fill="#8a7cc3" />
+                          <path d="M60 32H118V56H60ZM61 55H117V58H61Z" fill="#252446" />
+                          <path d="M62 33H116V54H62Z" fill="#0d1526" />
+                          <path
+                            d="M63 34H115V37H63ZM65 39H77V40H65ZM65 51H87V52H65ZM89 51H109V52H89Z"
+                            fill="#3c4268"
+                          />
+                          <path d="M65 35H69V36H65ZM72 35H84V36H72Z" fill="#9076d9" />
+                          <path
+                            d="M109 35H111V36H109ZM112 35H114V36H112ZM112 55H114V56H112Z"
+                            fill="#7ef8e3"
+                          />
+                          <g class="monitor-wave" fill="currentColor">
+                            <path
+                              d="M65 44H67V46H65ZM68 42H70V48H68ZM71 44H73V46H71ZM74 41H76V49H74ZM77 43H79V47H77ZM80 42H82V48H80ZM83 44H85V46H83ZM86 40H88V50H86ZM89 41H91V49H89ZM92 43H94V47H92ZM95 44H97V46H95ZM98 42H100V48H98ZM101 41H103V49H101ZM104 43H106V47H104ZM107 44H109V46H107ZM110 42H112V48H110Z"
+                            />
+                          </g>
+                        </g>
+                        <path d="M73 63H104V64H107V66H71V64H73Z" fill="#625c8c" />
+                        <path
+                          d="M74 63H104V64H74ZM73 65H78V66H73ZM80 65H95V66H80ZM97 65H104V66H97Z"
+                          fill="#c6c0e9"
+                        />
+                        <g id="speaker">
+                          <path d="M40 40H56V41H57V63H39V41H40Z" fill="#484572" />
+                          <path d="M40 41H55V63H40Z" fill="#181932" />
+                          <path d="M45 43H50V47H45ZM43 51H52V60H43ZM42 53H53V58H42Z" fill="#7662a2" />
+                          <path d="M46 44H49V46H46ZM44 52H51V59H44Z" fill="#292853" />
+                          <path d="M46 54H49V57H46ZM49 51H51V52H49Z" fill="#b89cd9" />
+                        </g>
+                        <use href="#speaker" x="103" />
+                        <!-- A freestanding recorder. Its tally lamp reflects the job state. -->
+                        <path
+                          d="M126 20H136V22H139V25H141V43H139V46H136V48H126V46H123V43H121V25H123V22H126Z"
+                          fill="#16162c"
+                        />
+                        <path d="M127 22H135V24H138V27H139V39H123V27H124V24H127Z" fill="#af9bdb" />
+                        <path d="M127 22H135V23H127ZM125 24H128V26H125ZM124 26H126V38H124Z" fill="#f6dafa" />
+                        <path d="M134 24H137V26H134ZM135 26H139V39H135Z" fill="#7a67ad" />
+                        <path
+                          d="M127 27H138V28H127ZM127 30H138V31H127ZM127 33H138V34H127ZM127 36H138V37H127Z"
+                          fill="#463d70"
+                        />
+                        <path d="M123 39H139V43H137V45H135V46H127V45H125V43H123Z" fill="#474069" />
+                        <path d="M129 41H133V44H129Z" fill="currentColor" />
+                        <path
+                          d="M119 38H122V46H125V48H137V46H140V38H143V47H141V49H138V51H133V60H140V62H143V64H119V62H122V60H129V51H124V49H121V47H119Z"
+                          fill="#6e6191"
+                        />
+                        <path
+                          d="M119 39H120V46H119ZM130 51H131V60H130ZM123 60H140V61H123ZM142 39H143V47H142Z"
+                          fill="#dec0ec"
+                        />
+                        <!-- Light, books and plant at the sides -->
+                        <path
+                          d="M17 36H20V59H17ZM19 35H29V38H19ZM15 60H27V62H15ZM19 58H23V61H19Z"
+                          fill="#656291"
+                        />
+                        <path d="M26 32H32V34H34V36H36V39H22V36H24V34H26Z" fill="#da806b" />
+                        <path d="M23 38H35V40H23ZM27 40H31V42H27Z" fill="#ffdb9e" />
+                        <path d="M14 62H35V65H14Z" fill="#76538a" />
+                        <path d="M16 59H34V62H16Z" fill="#ca769a" />
+                        <path d="M16 60H31V61H16ZM18 63H34V64H18Z" fill="#f1caa7" />
+                        <path d="M167 49H181V53H179V63H177V65H171V63H169V53H167Z" fill="#9d7ebe" />
+                        <path d="M167 49H181V51H167ZM170 53H172V61H170Z" fill="#ffc2c0" />
+                        <path
+                          d="M173 50V41H170V36H168V32H174V34H176V43H178V38H181V35H187V40H184V44H179V46H176V50Z"
+                          fill="#358689"
+                        />
+                        <path
+                          d="M173 49H170V46H166V43H163V39H169V41H171V44H173ZM172 34H174V40H172ZM182 35H187V37H182V40H180V37H182Z"
+                          fill="#78dcbd"
+                        />
+                        <path
+                          d="M7 46H12V47H7ZM9 44H10V49H9ZM182 19H187V20H182ZM184 17H185V22H184ZM26 12H28V14H26ZM191 30H193V32H191Z"
+                          fill="#e1b4ef"
+                        />
+                        <path d="M49 75H151V76H49ZM30 78H38V79H30ZM160 78H168V79H160Z" fill="#403761" />
+                      </svg>
+                    </div>
+
+                    <strong id="preview-title">等待生成</strong>
+                    <p id="preview-hint"></p>
+                    <div id="setup-hint" class="hidden">
+                      <button type="button" class="link-button" data-goto="voices">新建声音</button>
+                      <button type="button" class="link-button" data-goto="avatars">新建数字人</button>
+                    </div>
+                  </div>
+                  <video
+                    id="video-preview"
+                    class="hidden"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    aria-label="生成的视频"
+                  ></video>
+                </div>
+                <div id="audio-box" class="audio-box hidden">
+                  <label for="audio-preview">配音试听</label>
+                  <audio id="audio-preview" controls preload="metadata"></audio>
+                </div>
+                <section id="audio-review" class="audio-review hidden" aria-label="继续旧版任务">
+                  <strong>旧版暂停任务</strong>
+                  <p>可直接继续合成，试听由你选择。</p>
+                  <ul id="audio-review-reasons"></ul>
+                  <div class="review-actions">
+                    <button id="approve-audio" type="button" class="secondary">继续生成视频</button>
+                    <button id="reject-audio" type="button" class="secondary">停止此任务</button>
+                  </div>
+                  <p id="audio-review-error" class="error hidden" role="alert"></p>
+                </section>
+                <div class="progress-area">
+                  <div class="progress-label">
+                    <span id="stage-label">准备素材</span>
+                    <span id="progress-value"></span>
+                  </div>
+                  <div
+                    class="progress-track tq-motion"
+                    role="progressbar"
+                    aria-label="任务进度"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  >
+                    <div id="progress-fill" class="progress-fill"></div>
+                  </div>
+                  <div class="stage-steps">
+                    <span>检查素材</span>
+                    <span>生成声音</span>
+                    <span>准备视频</span>
+                    <span>口型合成</span>
+                  </div>
+                </div>
+                <div id="job-error" class="error hidden" role="alert"></div>
+                <p id="result-note" class="note hidden"></p>
+                <div class="result-actions">
+                  <details id="logs" class="logs hidden">
+                    <summary>任务日志</summary>
+                    <pre id="log-text">尚未运行任务。</pre>
+                  </details>
+                  <div id="downloads" class="downloads hidden"></div>
+                </div>
+              </div>
+            </section>
+            <section class="card history-card">
+              <div class="card-head">
+                <h2>
+                  <svg
+                    class="pixel-icon"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    focusable="false"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    shape-rendering="crispEdges"
+                  >
+                    <path
+                      d="M4 1h8v1h2v2h1v8h-1v2h-2v1H4v-1H2v-2H1V4h1V2h2zm1 2v1H4v1H3v6h1v1h1v1h6v-1h1v-1h1V5h-1V4h-1V3zM7 5h2v3h2v2H7z"
+                    />
+                  </svg>
+                  最近任务
+                </h2>
+                <div class="history-actions">
+                  <button id="refresh-history" type="button" class="view-button">
+                    <svg
+                      class="pixel-icon"
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                      focusable="false"
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      shape-rendering="crispEdges"
+                    >
+                      <path
+                        d="M5 2h6v1h2V1h2v6H9V5h2V4H5v1H4v2H2V4h1V3h2zM1 9h6v2H5v1h6v-1h1V9h2v3h-1v1h-2v1H5v-1H3v2H1z"
+                      />
+                    </svg>
+                    刷新
+                  </button>
+                  <button
+                    id="clear-history"
+                    type="button"
+                    class="view-button"
+                    title="永久删除已结束任务的生成文件"
+                    disabled
+                  >
+                    <svg
+                      class="pixel-icon"
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                      focusable="false"
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      shape-rendering="crispEdges"
+                    >
+                      <path d="M6 1h4v2h5v2H1V3h5zM3 6h2v7h6V6h2v9H3zm4 0h2v6H7z" />
+                    </svg>
+                    <span id="clear-label">清空</span>
+                  </button>
+                </div>
+              </div>
+              <div id="history" class="history"><div class="history-empty">还没有生成记录。</div></div>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section id="page-voices" class="hidden" role="tabpanel" aria-labelledby="tab-voices">
+        <div class="library-grid">
+          <section class="card">
+            <div class="card-head">
+              <h2>
+                <svg
+                  class="pixel-icon"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  focusable="false"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                >
+                  <path
+                    d="M6 1h4v1h1v6h-1v1H6V8H5V2h1zm1 2v4h2V3zM2 6h2v3h1v1h6V9h1V6h2v4h-1v1h-1v1H9v1h2v2H5v-2h2v-1H4v-1H3v-1H2z"
+                  />
+                </svg>
+                创建声音
+              </h2>
+              <button type="button" class="link-button" data-goto="studio">去创作 →</button>
+            </div>
+            <div class="card-body">
+              <form id="voice-form">
+                <div class="field">
+                  <label class="label" for="voice-name">声音名称</label>
+                  <input id="voice-name" type="text" maxlength="60" placeholder="例如，晨间旁白" required />
+                </div>
+                <div class="field">
+                  <label class="label" for="voice-file">
+                    参考录音
+                    <span class="optional">2–60 秒</span>
+                  </label>
+                  <details class="read-script">
+                    <summary>朗读示例与录音建议</summary>
+                    <p class="hint">建议在安静的环境中录制 5–30 秒，保持单人、清晰、无配乐。</p>
+                    <p id="read-script">
+                      今天出门的时候，天气比预想中舒服。路上的人来来往往，有人赶着上班，也有人停下来买杯咖啡。我看了看时间，发现还比较充裕，就放慢脚步，顺便整理了一下今天的安排。到了办公室以后，我先打开窗户，让房间透透气，然后把桌面收拾干净，回复了几条消息。接下来要做的事情不算复杂，只要按照顺序一件一件完成，应该就能在下午之前处理好。
+                    </p>
+                    <button id="use-read-script" type="button" class="link-button">将示例填入逐字稿 ↓</button>
+                  </details>
+                  <label class="upload" for="voice-file">
+                    <svg
+                      class="pixel-icon"
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                      focusable="false"
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      shape-rendering="crispEdges"
+                    >
+                      <path d="M7 1h2v2h2v2h2v2h-2V6H9v5H7V6H5v1H3V5h2V3h2zM1 10h2v3h10v-3h2v5H1z" />
+                    </svg>
+                    <span class="upload-title">选择或拖入录音</span>
+                    <span class="upload-size">WAV / MP3 / M4A / WebM / OGG</span>
+                    <span id="voice-file-name" class="upload-name"></span>
+                    <input id="voice-file" type="file" accept=".wav,.mp3,.m4a,.webm,.ogg,audio/*" />
+                  </label>
+                  <div class="recording">
+                    <button id="start-recording" type="button" class="secondary">
+                      <svg
+                        class="pixel-icon"
+                        viewBox="0 0 16 16"
+                        aria-hidden="true"
+                        focusable="false"
+                        fill="currentColor"
+                        fill-rule="evenodd"
+                        shape-rendering="crispEdges"
+                      >
+                        <path
+                          d="M6 1h4v1h1v6h-1v1H6V8H5V2h1zm1 2v4h2V3zM2 6h2v3h1v1h6V9h1V6h2v4h-1v1h-1v1H9v1h2v2H5v-2h2v-1H4v-1H3v-1H2z"
+                        />
+                      </svg>
+                      开始录音
+                    </button>
+                    <button id="stop-recording" type="button" class="secondary hidden">■ 结束录音</button>
+                    <span id="record-status" class="record-status"></span>
+                  </div>
+                  <div id="voice-source-preview" class="source-preview hidden">
+                    <audio
+                      id="voice-source-audio"
+                      controls
+                      preload="metadata"
+                      aria-label="参考录音试听"
+                    ></audio>
+                    <a id="voice-recording-download" download="我的参考录音.webm" class="hidden">
+                      下载本次录音
+                    </a>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="voice-transcript">
+                    录音逐字稿
+                    <span id="transcript-counter" class="counter">0 / 2000</span>
+                  </label>
+                  <textarea
+                    id="voice-transcript"
+                    class="small"
+                    maxlength="2000"
+                    placeholder="填写录音里实际说出的每一句话。"
+                    required
+                  ></textarea>
+                </div>
+                <button id="save-voice" type="submit" class="generate"><span>保存个人声音</span></button>
+                <p id="voice-save-status" class="hint hidden" role="status"></p>
+                <div id="voice-error" class="error hidden" role="alert"></div>
+              </form>
+            </div>
+          </section>
+          <div>
+            <div class="library-tools">
+              <span>已保存的声音</span>
+              <button id="refresh-voices" type="button" class="view-button">刷新</button>
+            </div>
+            <div id="voice-list" class="profile-list"></div>
+            <details id="voice-recycle" class="recycle hidden">
+              <summary>已删除的声音 · 可以恢复</summary>
+              <div class="recycle-actions">
+                <span class="hint">永久清空后无法恢复</span>
+                <button id="clear-voice-trash" type="button" class="view-button" disabled>清空</button>
+              </div>
+              <div id="voice-recycle-list"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="page-avatars" class="hidden" role="tabpanel" aria-labelledby="tab-avatars">
+        <div class="library-grid">
+          <section class="card">
+            <div class="card-head">
+              <h2>
+                <svg
+                  class="pixel-icon"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  focusable="false"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  shape-rendering="crispEdges"
+                >
+                  <path
+                    d="M5 1h6v1h1v1h1v4h-1v1h-1v1H5V8H4V7H3V3h1V2h1zm0 4v2h1v1h4V7h1V4H9v1zM4 10h8v1h2v2h1v2h-2v-2h-2v-1H5v1H3v2H1v-2h1v-2h2z"
+                  />
+                </svg>
+                创建数字人
+              </h2>
+              <button type="button" class="link-button" data-goto="studio">去创作 →</button>
+            </div>
+            <div class="card-body">
+              <form id="avatar-form">
+                <div class="field">
+                  <label class="label" for="avatar-name">数字人名称</label>
+                  <input
+                    id="avatar-name"
+                    type="text"
+                    maxlength="60"
+                    placeholder="例如，小满 · 窗边工作室"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label class="label" for="avatar-file">
+                    出镜视频
+                    <span class="optional">建议 10–30 秒</span>
+                  </label>
+                  <label class="upload" for="avatar-file">
+                    <svg
+                      class="pixel-icon"
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                      focusable="false"
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      shape-rendering="crispEdges"
+                    >
+                      <path d="M7 1h2v2h2v2h2v2h-2V6H9v5H7V6H5v1H3V5h2V3h2zM1 10h2v3h10v-3h2v5H1z" />
+                    </svg>
+                    <span class="upload-title">选择或拖入人物视频</span>
+                    <span class="upload-size">MP4 / MOV / MKV / WebM · ≤ 1 GiB</span>
+                    <span id="avatar-file-name" class="upload-name"></span>
+                    <input
+                      type="file"
+                      id="avatar-file"
+                      accept=".mp4,.mov,.mkv,.webm,video/mp4,video/quicktime,video/webm"
+                      required
+                    />
+                  </label>
+                  <p class="hint">单人正面，脸部清晰，光照稳定。</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="avatar-default-voice">
+                    默认声音
+                    <span class="optional">可选</span>
+                  </label>
+                  <select id="avatar-default-voice">
+                    <option value="">默认声音</option>
+                  </select>
+                  <button type="button" class="link-button new-voice" data-goto="voices">新建声音 →</button>
+                </div>
+                <button id="save-avatar" type="submit" class="generate"><span>保存我的数字人</span></button>
+                <p id="avatar-save-status" class="hint hidden" role="status"></p>
+                <div id="avatar-error" class="error hidden" role="alert"></div>
+              </form>
+            </div>
+          </section>
+          <div>
+            <div class="library-tools">
+              <span>已保存的数字人</span>
+              <button id="refresh-avatars" type="button" class="view-button">刷新</button>
+            </div>
+            <div id="avatar-list" class="profile-list"></div>
+            <details id="avatar-recycle" class="recycle hidden">
+              <summary>已删除的数字人 · 可以恢复</summary>
+              <div class="recycle-actions">
+                <span class="hint">永久清空后无法恢复</span>
+                <button id="clear-avatar-trash" type="button" class="view-button" disabled>清空</button>
+              </div>
+              <div id="avatar-recycle-list"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <footer class="bottom">
+        <span>TokiQuantLab</span>
+        <button type="button" id="quick-help" class="link-button">使用帮助</button>
+      </footer>
+    </main>
+    <div id="toast" class="toast hidden" role="status">
+      <span id="toast-text"></span>
+      <button id="toast-action" type="button" class="hidden"></button>
+    </div>
+    <dialog id="guide" aria-labelledby="guide-heading" class="card modal">
+      <div class="card-head">
+        <h2 id="guide-heading">
+          <svg
+            class="pixel-icon"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+            focusable="false"
+            fill="currentColor"
+            fill-rule="evenodd"
+            shape-rendering="crispEdges"
+          >
+            <path
+              d="M6 1h4v2h2V2h2v2h-1v2h2v4h-2v2h1v2h-2v-1h-2v2H6v-2H4v1H2v-2h1v-2H1V6h2V4H2V2h2v1h2zm0 4v1H5v4h1v1h4v-1h1V6h-1V5zM7 7h2v2H7z"
+            />
+          </svg>
+          设置与帮助
+        </h2>
+        <form method="dialog">
+          <button aria-label="关闭" class="view-button close-button" autofocus>×</button>
+        </form>
+      </div>
+      <div class="card-body">
+        <label class="motion-setting">
+          <input type="checkbox" id="animate-city" />
+          <span>播放夜景动效</span>
+        </label>
+        <p id="motion-reason" class="hint hidden">已跟随系统减少动态效果。</p>
+        <h3>第一条口播</h3>
+        <ol>
+          <li>在「我的声音」录音或上传，填入准确逐字稿。</li>
+          <li>在「我的数字人」保存单人正面视频，关联声音。</li>
+          <li>在工作台选择档案，填入文稿，点击生成。</li>
+        </ol>
+        <details>
+          <summary>文稿和生成</summary>
+          <p>
+            每段最多 500 个字符，按句末分段。长句请加句号、问号或感叹号。配音通过检查后会自动合成，试听可选。
+          </p>
+          <p>一次处理一个任务。提交后可在「最近任务」查看进度和日志。</p>
+        </details>
+        <details>
+          <summary>任务和文件</summary>
+          <p>
+            请先下载需要保留的成片或配音。清空任务会永久删除对应的服务器生成文件，声音和数字人档案单独管理。
+          </p>
+        </details>
+        <div class="guide-links">
+          <a href="/remote/guide" target="_blank" rel="noopener">远程调用指南 ↗</a>
+          <a href="/remote/client-kit.zip" download>下载 Mac 客户端 ↓</a>
+        </div>
+      </div>
+    </dialog>
+    <dialog
+      id="confirm-dialog"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-message"
+      class="card modal"
+    >
+      <form method="dialog">
+        <div class="card-head"><h2 id="confirm-title">请确认</h2></div>
+        <div class="card-body">
+          <p id="confirm-message"></p>
+          <div class="confirm-actions">
+            <button class="secondary" value="cancel" autofocus>取消</button>
+            <button id="confirm-yes" class="secondary danger-fill" value="confirm">确认</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <script>
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const state = {
+        page: 'studio',
+        mode: 'pipeline',
+        source: 'library',
+        voices: [],
+        avatars: [],
+        currentJob: null,
+        currentGate: null,
+        currentWarning: '',
+        activeJob: null,
+        pollTimer: null,
+        busy: false,
+        submitting: false,
+        syncing: false,
+        profilesLoading: false,
+        savingVoice: false,
+        savingAvatar: false,
+      };
+      function stored(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch {
+          return null;
+        }
+      }
+      function remember(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch {}
+      }
+      let selectedVoice = stored('digital-human.voice') || '',
+        selectedAvatar = stored('digital-human.avatar') || '',
+        hasStoredVoice = stored('digital-human.voice') !== null;
+      let clearingHistory = false,
+        historyRequest = 0,
+        jobViewRequest = 0,
+        openingJob = null;
+      const clearingTrash = { voices: false, avatars: false };
+      let voiceSource = null,
+        voiceObjectUrl = null,
+        recorder = null,
+        microphoneStream = null,
+        recordingTimer = null,
+        recordingStarted = 0,
+        microphonePending = false,
+        toastTimer = null;
+      function show(id, visible) {
+        $(id).classList.toggle('hidden', !visible);
+      }
+      function errorAt(id, message) {
+        $(id).textContent = cleanMessage(message);
+        show(id, Boolean(message));
+      }
+      function element(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined) el.textContent = text;
+        return el;
+      }
+      function action(label, handler, className = 'secondary') {
+        const el = element('button', className, label);
+        el.type = 'button';
+        el.addEventListener('click', handler);
+        return el;
+      }
+      function ready(kind) {
+        return state[kind].filter((row) => row.status === 'ready');
+      }
+      function isRunning(job) {
+        return ['running', 'queued'].includes(job.status);
+      }
+      function duration(seconds) {
+        const value = Number(seconds);
+        return Number.isFinite(value) ? value.toFixed(1) + ' 秒' : '时长未知';
+      }
+      // The header reports the active task. The preview can show an older, selected task.
+      const shell = document.documentElement;
+      const result = $('result');
+      const names = {
+        idle: '等待创作',
+        queued: '等待开始',
+        running: '正在生成',
+        completed: '生成完成',
+        failed: '生成失败',
+        audio_review_required: '任务已暂停',
+        stopped: '已停止',
+      };
+      let selectedTask = null;
+      let online = null;
+      let activeStatus = '';
+      let draftChanged = true;
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const motionCheck = $('animate-city');
+      let decorationWanted = stored('digital-human.motion') !== 'off';
+      const ornaments = Array.from(document.querySelectorAll('.tq-motion'));
+      const visibleOrnaments = new Set(ornaments);
+      function updateAnimation() {
+        const enabled = decorationWanted && !reduceMotion.matches;
+        motionCheck.checked = enabled;
+        motionCheck.disabled = reduceMotion.matches;
+        show('motion-reason', reduceMotion.matches);
+        for (const el of ornaments)
+          el.classList.toggle('tq-paused', !enabled || document.hidden || !visibleOrnaments.has(el));
+      }
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((rows) => {
+          for (const row of rows) {
+            if (row.isIntersecting) visibleOrnaments.add(row.target);
+            else visibleOrnaments.delete(row.target);
+          }
+          updateAnimation();
+        });
+        for (const el of ornaments) observer.observe(el);
+      }
+      motionCheck.addEventListener('change', () => {
+        decorationWanted = motionCheck.checked;
+        remember('digital-human.motion', decorationWanted ? 'on' : 'off');
+        updateAnimation();
+      });
+      document.addEventListener('visibilitychange', updateAnimation);
+      reduceMotion.addEventListener('change', updateAnimation);
+      updateAnimation();
+
+      function setStation() {
+        const phase =
+          online === false
+            ? 'offline'
+            : state.submitting
+              ? 'submitting'
+              : state.activeJob
+                ? activeStatus === 'queued'
+                  ? 'queued'
+                  : 'running'
+                : selectedTask && !isRunning(selectedTask)
+                  ? jobPhase(selectedTask)
+                  : online
+                    ? 'idle'
+                    : 'connecting';
+        const labels = {
+          ...names,
+          idle: '工作室在线',
+          running: '合成中',
+          connecting: '连接中',
+          offline: '正在重连',
+          submitting: '提交中',
+        };
+        $('station').dataset.status = phase;
+        $('station-label').textContent = labels[phase] || '工作室在线';
+      }
+      function jobPhase(job) {
+        if (job.stage === 'audio_rejected') return 'stopped';
+        return Object.hasOwn(names, job.status) ? job.status : 'unknown';
+      }
+
+      function goToPanel(panel, focus = false) {
+        state.page = panel;
+        shell.dataset.page = panel;
+        document.querySelectorAll('.nav [data-page]').forEach((tab) => {
+          const chosen = tab.dataset.page === panel;
+          tab.setAttribute('aria-selected', String(chosen));
+          tab.tabIndex = chosen ? 0 : -1;
+          if (chosen && focus) tab.focus({ preventScroll: true });
+        });
+        for (const id of ['studio', 'voices', 'avatars']) show('page-' + id, id === panel);
+        if (focus && document.querySelector('.toolbar').getBoundingClientRect().top < 0)
+          document.querySelector('.toolbar').scrollIntoView({ block: 'start' });
+      }
+      function navigate(page) {
+        goToPanel(page, true);
+      }
+      const pageTabs = [...document.querySelectorAll('.nav [data-page]')];
+      for (const tab of pageTabs) {
+        tab.addEventListener('click', () => navigate(tab.dataset.page));
+        tab.addEventListener('keydown', (event) => {
+          const i = pageTabs.indexOf(tab),
+            n = pageTabs.length;
+          const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[
+            event.key
+          ];
+          if (next !== undefined) {
+            event.preventDefault();
+            navigate(pageTabs[next].dataset.page);
+          }
+        });
+      }
+      goToPanel('studio');
+      document.querySelectorAll('[data-goto]').forEach((button) =>
+        button.addEventListener('click', () => {
+          const page = button.dataset.goto;
+          navigate(page);
+          if (page === 'studio') return;
+          const kind = page === 'voices' ? 'voice' : 'avatar';
+          if (button.textContent.trim() === '管理') {
+            const library = $(kind + '-list');
+            library.tabIndex = -1;
+            library.focus({ preventScroll: true });
+            if (matchMedia('(max-width: 860px)').matches) library.scrollIntoView({ block: 'start' });
+          } else $(kind + '-name').focus();
+        }),
+      );
+      function focusResult() {
+        if (!matchMedia('(max-width: 860px)').matches || state.page !== 'studio') return;
+        result.focus({ preventScroll: true });
+        result.scrollIntoView({ block: 'start' });
+      }
+      const guide = $('guide');
+      for (const id of ['open-help', 'quick-help'])
+        $(id).addEventListener('click', (event) => {
+          const trigger = event.currentTarget;
+          trigger.focus({ preventScroll: true });
+          guide.showModal();
+        });
+      const dialog = $('confirm-dialog');
+      let confirming = false;
+      async function confirmChange(title, message, button, danger = true) {
+        if (confirming || dialog.open) return false;
+        if (!dialog.showModal) return window.confirm(message);
+        $('confirm-title').textContent = title;
+        $('confirm-message').textContent = message;
+        $('confirm-yes').textContent = button;
+        $('confirm-yes').classList.toggle('danger-fill', danger);
+        const opener = document.activeElement;
+        dialog.returnValue = 'cancel';
+        confirming = true;
+        return new Promise((resolve) => {
+          dialog.addEventListener(
+            'close',
+            () => {
+              confirming = false;
+              // Native focus restoration happens before the queued close event. Never
+              // steal focus from a field the user has already moved to (WebKit).
+              if (document.activeElement === document.body && opener?.isConnected && !opener.disabled)
+                opener.focus({ preventScroll: true });
+              resolve(dialog.returnValue === 'confirm');
+            },
+            { once: true },
+          );
+          dialog.showModal();
+        });
+      }
+      async function useExample(target, example) {
+        const original = target.value;
+        if (
+          original.trim() &&
+          original !== example &&
+          !(await confirmChange('替换已填文字？', '填入示例将替换当前文字。', '填入示例', false))
+        )
+          return;
+        if (original !== target.value) return;
+        target.value = example;
+        target.dispatchEvent(new Event('input', { bubbles: true }));
+        target.focus();
+      }
+      $('use-example').addEventListener('click', () =>
+        useExample(
+          $('text'),
+          '天刚亮，第一班渡轮就靠岸了。今天，我们跟着码头上的第一辆单车，去看看这座城市醒来的样子。',
+        ),
+      );
+      $('use-read-script').addEventListener('click', () =>
+        useExample($('voice-transcript'), $('read-script').textContent.trim()),
+      );
+      function markDraft() {
+        draftChanged = true;
+        errorAt('form-error', '');
+        shell.classList.remove('download-first');
+      }
+      $('create-form').addEventListener('input', markDraft);
+      $('create-form').addEventListener('change', markDraft);
+      function updateSelections() {
+        const hasAvatar = Boolean(selectedAvatar);
+        const hasVoice = Boolean(ready('voices').length);
+        const library = state.source === 'library';
+        const pickAvatar = library && state.mode !== 'tts';
+        const pickVoice = library && state.mode !== 'video';
+        $('avatar-select').disabled = !ready('avatars').length;
+        $('voice-select').disabled = !hasVoice;
+        $('avatar-empty-hint').classList.add('sr-only');
+        $('saved-avatar-field').querySelector('button').textContent = ready('avatars').length
+          ? '管理'
+          : '新建';
+        $('saved-voice-field').querySelector('button').textContent = hasVoice ? '管理' : '新建';
+        const avatar = ready('avatars').find((a) => a.id === selectedAvatar);
+        const lost = !!(
+          avatar?.default_voice_id &&
+          !avatarDefaultName(avatar) &&
+          !selectedVoice &&
+          state.mode === 'pipeline'
+        );
+        $('selected-voice-hint').classList.toggle('sr-only', !lost);
+        document
+          .querySelector('.avatar-choice')
+          .classList.toggle('has-image', Boolean(avatar?.thumbnail_url));
+        const setup = !!(
+          !selectedTask &&
+          ((pickAvatar && !ready('avatars').length) || (pickVoice && !hasVoice))
+        );
+        show('setup-hint', setup);
+        $('setup-hint').querySelector('[data-goto=avatars]').hidden = !(
+          pickAvatar && !ready('avatars').length
+        );
+        $('setup-hint').querySelector('[data-goto=voices]').hidden = !(pickVoice && !hasVoice);
+        if (selectedTask) return;
+        $('preview-title').textContent =
+          pickAvatar && !hasAvatar
+            ? ready('avatars').length
+              ? '选择数字人后即可创作'
+              : '添加数字人后即可创作'
+            : '';
+        $('preview-hint').textContent =
+          pickAvatar && !hasAvatar
+            ? ''
+            : state.mode === 'video'
+              ? '上传 WAV 配音驱动口型'
+              : state.mode === 'tts'
+                ? '生成后在这里试听'
+                : '生成后在这里预览';
+        stepsFor(state.mode, null);
+      }
+      function refreshSetup() {
+        updateSelections();
+        setStation();
+      }
+
+      function notify(message, label = '', handler = null) {
+        clearTimeout(toastTimer);
+        $('toast-text').textContent = message;
+        $('toast-action').textContent = label;
+        show('toast-action', Boolean(label && handler));
+        $('toast-action').onclick = handler
+          ? async () => {
+              show('toast', false);
+              await handler();
+            }
+          : null;
+        show('toast', true);
+        toastTimer = setTimeout(() => show('toast', false), label ? 18000 : 6500);
+      }
+      function loginRequired() {
+        window.location.replace('/auth/login');
+        throw new Error('登录已过期，请重新输入访问密钥。');
+      }
+      async function request(url, options = {}) {
+        let response;
+        try {
+          response = await fetch(url, { credentials: 'same-origin', ...options });
+        } catch {
+          throw new Error('无法连接数字人服务器，请确认服务正在运行并检查网络。');
+        }
+        if (response.status === 401) loginRequired();
+        let body;
+        try {
+          body = await response.json();
+        } catch {
+          throw new Error('服务器响应异常，请刷新页面或查看控制台日志。');
+        }
+        if (!response.ok)
+          throw new Error(
+            typeof body?.detail === 'string'
+              ? cleanMessage(body.detail)
+              : '请求未完成，请检查填写的内容后重试。',
+          );
+        return body;
+      }
+      async function checkRemoteSession() {
+        try {
+          const response = await fetch('/auth/session', { credentials: 'same-origin', cache: 'no-store' });
+          if (response.status === 401) loginRequired();
+          if (!response.ok) return;
+          const session = await response.json();
+          if (session.remote && !session.authenticated) loginRequired();
+          show('remote-access', Boolean(session.remote && session.authenticated));
+        } catch (error) {
+          if (error.message.startsWith('登录已过期')) throw error;
+        }
+      }
+      function setBusy(value) {
+        state.busy = value;
+        const pending = Boolean(state.currentGate),
+          blocked = value || state.submitting || pending;
+        $('generate').disabled = blocked;
+        $('demo-button').disabled = blocked;
+        $('generate-label').textContent = state.submitting
+          ? '正在提交素材…'
+          : pending
+            ? '请先处理暂停的任务'
+            : value
+              ? '任务生成中'
+              : state.mode === 'tts'
+                ? '生成语音'
+                : '生成数字人视频';
+        document.querySelectorAll('[data-preview-voice]').forEach((button) => (button.disabled = blocked));
+        for (const [kind, prefix] of [
+          ['voices', 'voice'],
+          ['avatars', 'avatar'],
+        ])
+          $('clear-' + prefix + '-trash').disabled =
+            blocked || clearingTrash[kind] || !state[kind].some((row) => row.status === 'deleted');
+        setStation();
+      }
+      function selectMode(mode) {
+        state.mode = mode;
+        document
+          .querySelectorAll('[data-mode]')
+          .forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+        updateSourceFields();
+        updateSelectionInfo();
+        setBusy(state.busy);
+        markDraft();
+      }
+      function selectSource(source) {
+        state.source = source;
+        document
+          .querySelectorAll('[data-source]')
+          .forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.source === source)));
+        updateSourceFields();
+        markDraft();
+      }
+      function updateSourceFields() {
+        const saved = state.source === 'library';
+        $('text').disabled = state.mode === 'video';
+        show('saved-avatar-field', saved && state.mode !== 'tts');
+        show('saved-voice-field', saved && state.mode !== 'video');
+        show('text-field', state.mode !== 'video');
+        showStyleOption();
+        show('audio-field', state.mode === 'video');
+        show('video-field', !saved && state.mode !== 'tts');
+        show('reference-field', !saved && state.mode !== 'video');
+        updateSelections();
+      }
+      document
+        .querySelectorAll('[data-mode]')
+        .forEach((button) => button.addEventListener('click', () => selectMode(button.dataset.mode)));
+      document
+        .querySelectorAll('[data-source]')
+        .forEach((button) => button.addEventListener('click', () => selectSource(button.dataset.source)));
+      $('text').addEventListener('input', () => {
+        $('text').setCustomValidity(
+          Array.from($('text').value).length > 20000 ? '文案最多 20000 个字符。' : '',
+        );
+        $('counter').textContent = Array.from($('text').value).length + ' / 20000';
+        $('counter').classList.toggle('exceeded', Array.from($('text').value).length > 20000);
+      });
+      function showStyleOption() {
+        const policy = state.stylePolicy;
+        const visible =
+          state.mode !== 'video' &&
+          (policy?.modes?.includes(state.mode) || $('style-prompt').value.trim() !== '');
+        show('style-field', visible);
+        $('style-prompt').disabled = !visible;
+      }
+      function readStylePolicy(config) {
+        const policy = config.tts_generation?.style_prompt;
+        state.stylePolicy = policy?.supported && Number.isInteger(policy.max_chars) ? policy : null;
+        showStyleOption();
+        updateStyleLabel();
+      }
+      function updateStyleLabel() {
+        const value = $('style-prompt').value;
+        $('style-status').textContent = value.trim() ? '已填写' : '可选';
+        $('style-count').textContent =
+          Array.from(value).length + ' / ' + (state.stylePolicy?.max_chars || 120);
+      }
+      $('style-prompt').addEventListener('input', updateStyleLabel);
+      function appendStyle(form) {
+        if (state.mode === 'video') return;
+        const raw = $('style-prompt').value;
+        if (!raw.trim()) return;
+        const policy = state.stylePolicy;
+        if (!policy?.modes?.includes(state.mode)) throw new Error('当前服务不支持口播风格，请清空后再试。');
+        if (Array.from(raw).length > policy.max_chars)
+          throw new Error('口播风格最多 ' + policy.max_chars + ' 个字符。');
+        if (
+          /[\p{Ps}\p{Pe}\p{Cc}\p{Cf}\p{Zl}\p{Zp}<>|]/u.test(raw.normalize('NFKC')) ||
+          !/[\p{L}\p{N}]/u.test(raw)
+        )
+          throw new Error('请用单行文字描述口播风格，不要加括号或换行。');
+        if (form.get('prompt_text')) throw new Error('填写口播风格时，请清空本次参考录音的转写。');
+        form.append('style_prompt', raw.trim());
+      }
+      $('voice-transcript').addEventListener('input', () => {
+        $('transcript-counter').textContent = $('voice-transcript').value.length + ' / 2000';
+      });
+
+      function configureUpload(id, onChange) {
+        const input = $(id),
+          label = input.parentElement;
+        input.addEventListener('change', () => {
+          const file = input.files[0];
+          $(id + '-name').textContent = file
+            ? file.name + ' · ' + (file.size / 1048576).toFixed(1) + ' MB'
+            : '';
+          if (onChange) onChange(file);
+        });
+        label.addEventListener('dragover', () => label.classList.add('drag'));
+        label.addEventListener('dragleave', () => label.classList.remove('drag'));
+        label.addEventListener('drop', () => label.classList.remove('drag'));
+      }
+      for (const id of ['video', 'audio', 'reference-audio', 'avatar-file']) configureUpload(id);
+      configureUpload('voice-file', (file) => setVoiceSource(file || null, false));
+      function setVoiceSource(file, isRecording) {
+        if (voiceObjectUrl) URL.revokeObjectURL(voiceObjectUrl);
+        voiceSource = file;
+        voiceObjectUrl = file ? URL.createObjectURL(file) : null;
+        show('voice-source-preview', Boolean(file));
+        show('voice-recording-download', Boolean(file && isRecording));
+        if (file) {
+          $('voice-source-audio').src = voiceObjectUrl;
+          $('voice-recording-download').href = voiceObjectUrl;
+          $('voice-recording-download').download = file.name;
+          if (isRecording)
+            $('voice-file-name').textContent = '刚录制的声音 · ' + (file.size / 1024).toFixed(0) + ' KB';
+        } else {
+          $('voice-source-audio').pause();
+          $('voice-source-audio').removeAttribute('src');
+          $('voice-file-name').textContent = '';
+        }
+      }
+      function recordingActive() {
+        return Boolean(recorder && recorder.state === 'recording');
+      }
+      function recordingControls() {
+        const active = recordingActive();
+        show('start-recording', !active);
+        show('stop-recording', active);
+        $('start-recording').disabled = microphonePending || state.savingVoice;
+        $('voice-file').disabled = active || microphonePending || state.savingVoice;
+        $('save-voice').disabled = active || microphonePending || state.savingVoice;
+        $('record-status').classList.toggle('live', active);
+      }
+      function releaseMicrophone() {
+        if (microphoneStream) microphoneStream.getTracks().forEach((track) => track.stop());
+        microphoneStream = null;
+        clearInterval(recordingTimer);
+        recordingTimer = null;
+      }
+      function stopRecording() {
+        if (recordingActive()) {
+          recorder.stop();
+          $('stop-recording').disabled = true;
+          $('record-status').textContent = '正在整理录音…';
+        }
+      }
+      $('stop-recording').addEventListener('click', stopRecording);
+      $('start-recording').addEventListener('click', async () => {
+        if (recordingActive() || microphonePending) return;
+        errorAt('voice-error', '');
+        if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined')
+          return errorAt(
+            'voice-error',
+            '这个浏览器不支持直接录音。请使用系统录音机录制后，通过上方上传录音文件。',
+          );
+        microphonePending = true;
+        $('record-status').textContent = '等待麦克风权限…';
+        recordingControls();
+        try {
+          microphoneStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          });
+          const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].find(
+            (type) => MediaRecorder.isTypeSupported(type),
+          );
+          recorder = mime
+            ? new MediaRecorder(microphoneStream, { mimeType: mime })
+            : new MediaRecorder(microphoneStream);
+          const chunks = [];
+          let recordingFailed = false;
+          recorder.ondataavailable = (event) => {
+            if (event.data.size) chunks.push(event.data);
+          };
+          recorder.onerror = () => {
+            recordingFailed = true;
+            errorAt('voice-error', '录音发生错误。请检查麦克风，或改为上传音频文件。');
+            releaseMicrophone();
+            recordingControls();
+          };
+          recorder.onstop = () => {
+            const elapsed = (Date.now() - recordingStarted) / 1000,
+              type = recorder.mimeType || mime || 'audio/webm';
+            releaseMicrophone();
+            if (!recordingFailed && chunks.length) {
+              const extension = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm',
+                file = new File(chunks, '我的参考录音.' + extension, { type });
+              $('voice-file').value = '';
+              setVoiceSource(file, true);
+              $('record-status').textContent = '已录制 ' + elapsed.toFixed(1) + ' 秒 · 可先试听';
+              if (elapsed < 2) errorAt('voice-error', '录音不足 2 秒。请录制一段完整句子后再保存。');
+            } else $('record-status').textContent = '录音未保存，请重试或上传文件';
+            $('stop-recording').disabled = false;
+            recordingControls();
+          };
+          recorder.start();
+          recordingStarted = Date.now();
+          $('record-status').textContent = '录音中 · 0 秒';
+          recordingTimer = setInterval(() => {
+            const seconds = Math.floor((Date.now() - recordingStarted) / 1000);
+            $('record-status').textContent = '录音中 · ' + seconds + ' 秒 / 最长 60 秒';
+            if (seconds >= 59) stopRecording();
+          }, 500);
+        } catch (error) {
+          releaseMicrophone();
+          errorAt(
+            'voice-error',
+            error.name === 'NotAllowedError'
+              ? '麦克风权限未开启。允许此页面使用麦克风后重试，或直接上传录音文件。'
+              : error.name === 'NotFoundError'
+                ? '未找到麦克风，请连接后重试，或上传录音文件。'
+                : '无法开始录音：' + error.message,
+          );
+          $('record-status').textContent = '可上传录音文件继续';
+        } finally {
+          microphonePending = false;
+          recordingControls();
+        }
+      });
+      window.addEventListener('beforeunload', () => {
+        releaseMicrophone();
+        if (voiceObjectUrl) URL.revokeObjectURL(voiceObjectUrl);
+      });
+      function fillVoiceSelect(select, emptyLabel, selected) {
+        select.replaceChildren();
+        const empty = element('option', '', emptyLabel);
+        empty.value = '';
+        select.append(empty);
+        for (const voice of ready('voices')) {
+          const option = element('option', '', voice.name);
+          option.value = voice.id;
+          select.append(option);
+        }
+        select.value = selected || '';
+      }
+      function avatarDefaultName(avatar) {
+        return ready('voices').find((voice) => voice.id === avatar?.default_voice_id)?.name || null;
+      }
+      function updateSelectionInfo() {
+        const avatar = ready('avatars').find((row) => row.id === selectedAvatar),
+          voice = ready('voices').find((row) => row.id === selectedVoice);
+        show('avatar-summary', Boolean(avatar));
+        show('avatar-empty-hint', !avatar);
+        if (avatar) {
+          show('avatar-summary-image', Boolean(avatar.thumbnail_url));
+          if (avatar.thumbnail_url) $('avatar-summary-image').src = avatar.thumbnail_url;
+          $('avatar-summary-name').textContent = avatar.name;
+          $('avatar-summary-hint').textContent =
+            duration(avatar.media?.duration) + ' · 保存的视频形象将用于合成';
+        }
+        const defaultName = state.mode !== 'tts' ? avatarDefaultName(avatar) : null,
+          missingDefault = state.mode === 'pipeline' && avatar?.default_voice_id && !defaultName;
+        $('voice-select').options[0].textContent = defaultName
+          ? '关联声音 · ' + defaultName
+          : missingDefault
+            ? '数字人的关联声音已删除'
+            : '默认声音';
+        $('selected-voice-hint').textContent = voice
+          ? '使用「' + voice.name + '」的参考录音与转写，无需重新上传。'
+          : defaultName
+            ? '将自动使用「' + defaultName + '」。也可以选择其他声音。'
+            : missingDefault
+              ? '请恢复关联声音，选择其他声音，或在「我的数字人」中修改默认声音。'
+              : ready('voices').length
+                ? '使用默认声音，也可以选择你的个人声音。'
+                : '创建个人声音后，可在这里选择并重复使用。';
+        updateSelections();
+      }
+      function rememberSelections() {
+        hasStoredVoice = true;
+        remember('digital-human.voice', selectedVoice);
+        remember('digital-human.avatar', selectedAvatar);
+      }
+      function renderSelections() {
+        const avatars = ready('avatars'),
+          voices = ready('voices');
+        if (!avatars.some((row) => row.id === selectedAvatar)) selectedAvatar = avatars[0]?.id || '';
+        if (selectedVoice && !voices.some((row) => row.id === selectedVoice))
+          selectedVoice =
+            voices.find(
+              (row) => row.id === avatars.find((row) => row.id === selectedAvatar)?.default_voice_id,
+            )?.id ||
+            voices[0]?.id ||
+            '';
+        if (!hasStoredVoice)
+          selectedVoice =
+            voices.find(
+              (row) => row.id === avatars.find((row) => row.id === selectedAvatar)?.default_voice_id,
+            )?.id ||
+            voices[0]?.id ||
+            '';
+        $('avatar-select').replaceChildren();
+        const placeholder = element('option', '', avatars.length ? '请选择数字人' : '请先创建我的数字人');
+        placeholder.value = '';
+        $('avatar-select').append(placeholder);
+        for (const avatar of avatars) {
+          const option = element('option', '', avatar.name);
+          option.value = avatar.id;
+          $('avatar-select').append(option);
+        }
+        $('avatar-select').value = selectedAvatar;
+        fillVoiceSelect($('voice-select'), '默认声音', selectedVoice);
+        const previous = $('avatar-default-voice').value;
+        fillVoiceSelect(
+          $('avatar-default-voice'),
+          '默认声音',
+          voices.some((row) => row.id === previous) ? previous : selectedVoice,
+        );
+        $('voice-count').textContent = String(voices.length);
+        $('avatar-count').textContent = String(avatars.length);
+        show('setup-hint', !voices.length || !avatars.length);
+        rememberSelections();
+        updateSelectionInfo();
+      }
+      $('avatar-select').addEventListener('change', () => {
+        selectedAvatar = $('avatar-select').value;
+        const defaultId = ready('avatars').find((row) => row.id === selectedAvatar)?.default_voice_id;
+        if (ready('voices').some((row) => row.id === defaultId)) {
+          selectedVoice = defaultId;
+          $('voice-select').value = defaultId;
+        }
+        rememberSelections();
+        updateSelectionInfo();
+      });
+      $('voice-select').addEventListener('change', () => {
+        selectedVoice = $('voice-select').value;
+        rememberSelections();
+        updateSelectionInfo();
+      });
+      async function refreshProfiles() {
+        if (state.profilesLoading) return;
+        state.profilesLoading = true;
+        try {
+          const [voices, avatars] = await Promise.all([
+            request('/api/voices?include_deleted=true'),
+            request('/api/avatars?include_deleted=true'),
+          ]);
+          const unchanged =
+            state.libraryLoaded &&
+            JSON.stringify([state.voices, state.avatars]) === JSON.stringify([voices, avatars]);
+          state.libraryLoaded = true;
+          state.voices = voices;
+          state.avatars = avatars;
+          if (!unchanged) renderProfiles();
+          errorAt('library-error', '');
+        } catch (error) {
+          errorAt('library-error', '无法读取个人档案：' + error.message);
+        } finally {
+          state.profilesLoading = false;
+        }
+      }
+      for (const id of ['refresh-voices', 'refresh-avatars'])
+        $(id).addEventListener('click', () => {
+          state.libraryLoaded = false;
+          refreshProfiles();
+        });
+      function renderProfiles() {
+        renderSelections();
+        renderVoiceCards();
+        renderAvatarCards();
+        renderTrash('voices');
+        renderTrash('avatars');
+        setBusy(state.busy);
+      }
+      function emptyLibrary(kind) {
+        const box = element('div', 'empty-state'),
+          content = element('div');
+        content.append(
+          element('strong', '', kind === 'voices' ? '暂无声音' : '暂无数字人'),
+          element(
+            'p',
+            '',
+            kind === 'voices' ? '录音并保存逐字稿，即可重复选用。' : '保存出镜视频后，在工作台直接选用。',
+          ),
+        );
+        content.append(
+          action(kind === 'voices' ? '开始创建声音' : '开始创建数字人', () => {
+            $(kind === 'voices' ? 'voice-name' : 'avatar-name').focus();
+            $(kind === 'voices' ? 'voice-form' : 'avatar-form').scrollIntoView({
+              behavior: reduceMotion.matches || !decorationWanted ? 'auto' : 'smooth',
+              block: 'center',
+            });
+          }),
+        );
+        box.append(content);
+        return box;
+      }
+      function profileTop(profile) {
+        const top = element('div', 'profile-top');
+        top.append(element('h3', 'profile-name', profile.name), element('span', 'ready-label', '已就绪'));
+        return top;
+      }
+      function addWarnings(body, profile) {
+        for (const warning of profile.warnings || [])
+          body.append(element('p', 'profile-warning', cleanMessage(warning)));
+      }
+      function editorFor(kind, profile) {
+        const details = element('details', 'profile-editor');
+        details.append(element('summary', '', '编辑档案'));
+        const form = element('form'),
+          field = element('div', 'field'),
+          label = element('label', 'label', '名称'),
+          input = element('input');
+        input.id = kind + '-name-' + profile.id;
+        label.htmlFor = input.id;
+        input.type = 'text';
+        input.maxLength = 60;
+        input.value = profile.name;
+        input.required = true;
+        field.append(label, input);
+        form.append(field);
+        let voiceSelect;
+        if (kind === 'avatars') {
+          const field = element('div', 'field'),
+            label = element('label', 'label', '默认声音');
+          voiceSelect = element('select');
+          voiceSelect.id = 'avatar-voice-' + profile.id;
+          label.htmlFor = voiceSelect.id;
+          fillVoiceSelect(voiceSelect, '默认声音', profile.default_voice_id);
+          if (
+            profile.default_voice_id &&
+            !ready('voices').some((row) => row.id === profile.default_voice_id)
+          ) {
+            const option = element('option', '', '原声音已删除（恢复后可用）');
+            option.value = profile.default_voice_id;
+            voiceSelect.append(option);
+            voiceSelect.value = profile.default_voice_id;
+          }
+          field.append(label, voiceSelect);
+          form.append(field);
+        }
+        const save = element('button', 'secondary', '保存修改');
+        save.type = 'submit';
+        const error = element('div', 'error hidden');
+        error.setAttribute('role', 'alert');
+        form.append(save, error);
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          save.disabled = true;
+          error.classList.add('hidden');
+          try {
+            const patch = { name: input.value.trim() };
+            if (voiceSelect) patch.default_voice_id = voiceSelect.value;
+            await request('/api/' + kind + '/' + profile.id, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(patch),
+            });
+            await refreshProfiles();
+            notify('档案已更新。');
+          } catch (exc) {
+            error.textContent = exc.message;
+            error.classList.remove('hidden');
+          } finally {
+            save.disabled = false;
+          }
+        });
+        details.append(form);
+        return details;
+      }
+      async function deleteProfile(kind, profile, button) {
+        button.disabled = true;
+        try {
+          await request('/api/' + kind + '/' + profile.id, { method: 'DELETE' });
+          await refreshProfiles();
+          notify('「' + profile.name + '」已移入已删除档案。', '撤销', () => restoreProfile(kind, profile));
+        } catch (error) {
+          errorAt('library-error', error.message);
+        } finally {
+          button.disabled = false;
+        }
+      }
+      async function restoreProfile(kind, profile) {
+        try {
+          await request('/api/' + kind + '/' + profile.id + '/restore', { method: 'POST' });
+          await refreshProfiles();
+          notify('「' + profile.name + '」已恢复。');
+        } catch (error) {
+          errorAt('library-error', error.message);
+        }
+      }
+      function chooseVoice(profile) {
+        selectedVoice = profile.id;
+        $('voice-select').value = profile.id;
+        selectSource('library');
+        if (state.mode === 'video') selectMode('pipeline');
+        rememberSelections();
+        updateSelectionInfo();
+        markDraft();
+        navigate('studio');
+        notify('已选用声音「' + profile.name + '」。');
+      }
+      function chooseAvatar(profile) {
+        selectedAvatar = profile.id;
+        $('avatar-select').value = profile.id;
+        if (ready('voices').some((row) => row.id === profile.default_voice_id)) {
+          selectedVoice = profile.default_voice_id;
+          $('voice-select').value = selectedVoice;
+        }
+        selectSource('library');
+        selectMode('pipeline');
+        rememberSelections();
+        updateSelectionInfo();
+        markDraft();
+        navigate('studio');
+        notify('已选用数字人「' + profile.name + '」。');
+      }
+      function renderVoiceCards() {
+        const list = $('voice-list');
+        list.replaceChildren();
+        const voices = ready('voices');
+        if (!voices.length) list.append(emptyLibrary('voices'));
+        for (const profile of voices) {
+          const card = element('article', 'profile-card'),
+            body = element('div', 'profile-body');
+          body.append(
+            profileTop(profile),
+            element('p', 'profile-meta', duration(profile.media?.duration) + ' · 参考录音'),
+          );
+          const audio = element('audio');
+          audio.controls = true;
+          audio.preload = 'none';
+          audio.src = profile.audio_url;
+          audio.setAttribute('aria-label', profile.name + '的参考录音');
+          body.append(audio);
+          const transcript = element('details', 'profile-transcript');
+          transcript.append(element('summary', '', '查看逐字稿'), element('p', '', profile.transcript || ''));
+          body.append(transcript);
+          addWarnings(body, profile);
+          const actions = element('div', 'profile-actions');
+          actions.append(action('用于创作', () => chooseVoice(profile)));
+          const preview = action('生成试听', () => previewVoice(profile));
+          preview.dataset.previewVoice = profile.id;
+          actions.append(preview);
+          const remove = action(
+            '删除',
+            () => deleteProfile('voices', profile, remove),
+            'view-button danger-button',
+          );
+          actions.append(remove);
+          body.append(actions, editorFor('voices', profile));
+          card.append(body);
+          list.append(card);
+        }
+      }
+      function renderAvatarCards() {
+        const list = $('avatar-list');
+        list.replaceChildren();
+        const avatars = ready('avatars');
+        if (!avatars.length) list.append(emptyLibrary('avatars'));
+        for (const profile of avatars) {
+          const card = element('article', 'profile-card'),
+            preview = element('div', 'avatar-preview'),
+            video = element('video');
+          video.src = profile.video_url;
+          if (profile.thumbnail_url) video.poster = profile.thumbnail_url;
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = 'none';
+          video.setAttribute('aria-label', profile.name + '的视频模板');
+          preview.append(video);
+          const body = element('div', 'profile-body');
+          body.append(profileTop(profile));
+          const media = profile.media || {};
+          body.append(
+            element(
+              'p',
+              'profile-meta',
+              duration(media.duration) + (media.width ? ' · ' + media.width + ' × ' + media.height : ''),
+            ),
+          );
+          body.append(
+            element(
+              'p',
+              'hint',
+              '默认声音 · ' +
+                (avatarDefaultName(profile) ||
+                  (profile.default_voice_id ? '关联声音已删除，请恢复或重新选择' : '默认声音')),
+            ),
+          );
+          addWarnings(body, profile);
+          const actions = element('div', 'profile-actions');
+          actions.append(action('用于创作', () => chooseAvatar(profile)));
+          const remove = action(
+            '删除',
+            () => deleteProfile('avatars', profile, remove),
+            'view-button danger-button',
+          );
+          actions.append(remove);
+          body.append(actions, editorFor('avatars', profile));
+          card.append(preview, body);
+          list.append(card);
+        }
+      }
+      async function clearTrash(kind) {
+        if (clearingTrash[kind] || state.busy || state.submitting) return;
+        const label = kind === 'voices' ? '声音' : '数字人',
+          count = state[kind].filter((row) => row.status === 'deleted').length;
+        if (!count) return;
+        if (
+          !(await confirmChange(
+            '永久清空' + label + '档案？',
+            '确定永久清空已删除的' +
+              count +
+              '个' +
+              label +
+              '档案？此操作无法撤销。未删除档案和已生成作品会保留。',
+            '永久清空',
+          ))
+        )
+          return;
+        clearingTrash[kind] = true;
+        setBusy(state.busy);
+        try {
+          const result = await request('/api/' + kind + '/trash/clear', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ confirm: 'clear-deleted' }),
+          });
+          notify('已清空' + result.cleared_count + '个已删除的' + label + '档案。');
+          await refreshProfiles();
+        } catch (error) {
+          notify('清空失败：' + error.message);
+          await refreshProfiles();
+        } finally {
+          clearingTrash[kind] = false;
+          setBusy(state.busy);
+        }
+      }
+      $('clear-voice-trash').addEventListener('click', () => clearTrash('voices'));
+      $('clear-avatar-trash').addEventListener('click', () => clearTrash('avatars'));
+      function renderTrash(kind) {
+        const prefix = kind === 'voices' ? 'voice' : 'avatar',
+          rows = state[kind].filter((row) => row.status === 'deleted');
+        show(prefix + '-recycle', rows.length > 0);
+        const list = $(prefix + '-recycle-list');
+        list.replaceChildren();
+        for (const profile of rows) {
+          const row = element('div', 'recycle-row');
+          row.append(element('span', '', profile.name));
+          const button = action(
+            '恢复',
+            async () => {
+              button.disabled = true;
+              await restoreProfile(kind, profile);
+              button.disabled = false;
+            },
+            'view-button',
+          );
+          row.append(button);
+          list.append(row);
+        }
+      }
+      function savingStatus(kind, saving) {
+        state[kind === 'voice' ? 'savingVoice' : 'savingAvatar'] = saving;
+        $('save-' + kind).disabled = saving;
+        $('save-' + kind).firstElementChild.textContent = saving
+          ? '正在保存与检查素材…'
+          : kind === 'voice'
+            ? '保存个人声音'
+            : '保存我的数字人';
+        $(kind + '-save-status').textContent = saving
+          ? kind === 'voice'
+            ? '正在上传并检查录音；将保存参考声音和转写。'
+            : '正在上传并规范视频编码、生成预览图。较大的视频可能需要几分钟。'
+          : '';
+        show(kind + '-save-status', saving);
+        if (kind === 'voice') recordingControls();
+      }
+      $('voice-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (state.savingVoice || recordingActive() || microphonePending) return;
+        errorAt('voice-error', '');
+        const name = $('voice-name').value.trim(),
+          transcript = $('voice-transcript').value.trim();
+        if (!name) return errorAt('voice-error', '请给你的声音起一个名称。');
+        if (!voiceSource) return errorAt('voice-error', '请先上传或录制参考声音。');
+        if (!transcript) return errorAt('voice-error', '请填写录音里实际说出的文字。');
+        if (voiceSource.size > 209715200)
+          return errorAt('voice-error', '录音超过 200 MB，请上传较短的录音。');
+        const form = new FormData();
+        form.append('name', name);
+        form.append('transcript', transcript);
+        form.append('audio', voiceSource);
+        savingStatus('voice', true);
+        try {
+          const profile = await request('/api/voices', { method: 'POST', body: form });
+          selectedVoice = profile.id;
+          rememberSelections();
+          await refreshProfiles();
+          $('voice-form').reset();
+          setVoiceSource(null, false);
+          $('transcript-counter').textContent = '0 / 2000';
+          $('record-status').textContent = '';
+          notify(
+            '声音「' + profile.name + '」已保存。',
+            ready('avatars').length ? '去创作' : '新建数字人',
+            () => navigate(ready('avatars').length ? 'studio' : 'avatars'),
+          );
+        } catch (error) {
+          errorAt('voice-error', error.message);
+        } finally {
+          savingStatus('voice', false);
+        }
+      });
+      $('avatar-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (state.savingAvatar) return;
+        errorAt('avatar-error', '');
+        const name = $('avatar-name').value.trim(),
+          file = $('avatar-file').files[0];
+        if (!name) return errorAt('avatar-error', '请给你的数字人起一个名称。');
+        if (!file) return errorAt('avatar-error', '请上传本人出镜视频。');
+        if (file.size > 1073741824) return errorAt('avatar-error', '视频超过 1024 MB，请上传较短的视频。');
+        const form = new FormData();
+        form.append('name', name);
+        form.append('video', file);
+        form.append('default_voice_id', $('avatar-default-voice').value);
+        savingStatus('avatar', true);
+        try {
+          const profile = await request('/api/avatars', { method: 'POST', body: form });
+          selectedAvatar = profile.id;
+          if (profile.default_voice_id) selectedVoice = profile.default_voice_id;
+          rememberSelections();
+          await refreshProfiles();
+          $('avatar-form').reset();
+          $('avatar-file-name').textContent = '';
+          fillVoiceSelect($('avatar-default-voice'), '默认声音', selectedVoice);
+          notify('数字人「' + profile.name + '」已保存。', '去创作', () => navigate('studio'));
+        } catch (error) {
+          errorAt('avatar-error', error.message);
+        } finally {
+          savingStatus('avatar', false);
+        }
+      });
+      async function submitGeneration(form) {
+        state.submitting = true;
+        jobViewRequest++;
+        openingJob = null;
+        setBusy(state.busy);
+        try {
+          const job = await request('/api/jobs', { method: 'POST', body: form });
+          state.activeJob = job.id;
+          showJob(job);
+          schedulePoll(500);
+          await refreshHistory();
+          return job;
+        } finally {
+          state.submitting = false;
+          setBusy(Boolean(state.activeJob));
+        }
+      }
+      $('create-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (state.mode !== 'video' && Array.from($('text').value).length > 20000)
+          return errorAt('form-error', '文案最多 20000 个字符。');
+        errorAt('form-error', '');
+        if (state.busy || state.submitting || state.currentGate) return;
+        const form = new FormData();
+        form.append('mode', state.mode);
+        if (state.mode !== 'video') {
+          if (!$('text').value.trim()) return errorAt('form-error', '请输入希望说出的文案。');
+          form.append('text', $('text').value.trim());
+        }
+        if (state.source === 'library') {
+          if (state.mode !== 'tts') {
+            if (!selectedAvatar)
+              return errorAt('form-error', '请先在「我的数字人」保存出镜视频，或切换到本次临时上传。');
+            form.append('avatar_id', selectedAvatar);
+          }
+          if (state.mode !== 'video' && selectedVoice) form.append('voice_id', selectedVoice);
+        } else {
+          if (state.mode !== 'tts') {
+            const file = $('video').files[0];
+            if (!file) return errorAt('form-error', '请上传本次使用的人物视频。');
+            if (file.size > 1073741824) return errorAt('form-error', '视频超过 1024 MB 限制。');
+            form.append('video', file);
+          }
+          if (state.mode !== 'video') {
+            const reference = $('reference-audio').files[0];
+            if (reference) {
+              if (reference.size > 209715200) return errorAt('form-error', '参考录音超过 200 MB 限制。');
+              form.append('reference_audio', reference);
+              form.append('prompt_text', $('prompt-text').value.trim());
+            } else if ($('prompt-text').value.trim())
+              return errorAt('form-error', '填写参考转写时，请同时上传对应的录音。');
+          }
+        }
+        if (state.mode === 'video') {
+          const audio = $('audio').files[0];
+          if (!audio) return errorAt('form-error', '请上传 WAV 驱动音频。');
+          if (audio.size > 209715200) return errorAt('form-error', '驱动音频超过 200 MB 限制。');
+          form.append('audio', audio);
+        }
+        try {
+          appendStyle(form);
+          await submitGeneration(form);
+          focusResult();
+        } catch (error) {
+          errorAt('form-error', error.message);
+        }
+      });
+      async function previewVoice(profile) {
+        if (state.busy || state.submitting || state.currentGate) return;
+        const form = new FormData();
+        form.append('mode', 'tts');
+        form.append('voice_id', profile.id);
+        form.append(
+          'text',
+          '我是 Toki，这里是 TokiQuantLab。我想在这里，和你一起探索金融市场、AI，以及下一代金融科技。',
+        );
+        errorAt('job-error', '');
+        try {
+          await submitGeneration(form);
+          navigate('studio');
+          focusResult();
+          notify('正在生成「' + profile.name + '」的试听，完成后可在结果中播放。');
+        } catch (error) {
+          errorAt('library-error', error.message);
+        }
+      }
+      $('demo-button').addEventListener('click', async () => {
+        if (state.busy || state.submitting) return;
+        if (state.mode !== 'video' && $('style-prompt').value.trim())
+          return errorAt('form-error', '示例视频不使用口播风格。请用上方生成按钮，或先清空风格。');
+        errorAt('form-error', '');
+        state.submitting = true;
+        setBusy(state.busy);
+        const form = new FormData();
+        if ($('text').value.trim()) form.append('text', $('text').value.trim());
+        try {
+          const job = await request('/api/demo', { method: 'POST', body: form });
+          state.activeJob = job.id;
+          selectMode('pipeline');
+          showJob(job);
+          focusResult();
+          schedulePoll(500);
+          await refreshHistory();
+        } catch (error) {
+          errorAt('form-error', error.message);
+        } finally {
+          state.submitting = false;
+          setBusy(Boolean(state.activeJob));
+        }
+      });
+      function setMedia(media, url) {
+        if (media.getAttribute('src') !== url) {
+          media.src = url;
+          media.load();
+        }
+      }
+      function clearMedia(media) {
+        if (media.getAttribute('src')) {
+          media.pause();
+          media.removeAttribute('src');
+          media.load();
+        }
+      }
+      // Percentages come only from the task payload. A stage can be known without a percentage.
+      function progressOf(job) {
+        const n = job?.progress;
+        return typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100 ? n : null;
+      }
+      function currentStage(job) {
+        if (!job) return '';
+        if (job.status === 'audio_review_required') return '旧版任务可继续生成';
+        if (job.status === 'completed') {
+          const files = resultMedia(job);
+          if (job.mode === 'tts') return files.audio ? '配音已就绪' : '查看任务日志';
+          return files.video ? '视频已就绪' : '查看任务日志';
+        }
+        if (job.status === 'queued') return '已提交';
+        const title = {
+          validating: '检查素材',
+          generating_audio: '生成声音',
+          cleaning_audio: '优化声音',
+          checking_storage: '检查处理空间',
+          starting_video: '准备视频',
+          rendering_video: '合成口型与视频',
+          releasing_gpu: progressOf(job) >= 90 ? '整理成片' : '准备配音',
+          checking_audio_gate: '检查配音内容',
+          checking_sealed_speech: '复核配音',
+          sealing_audio: '保存配音',
+          analyzing_speech: '检查语句与停顿',
+          checking_delivery: '检查成片',
+          calibrating_picture: '校准画面',
+          failed: '任务未完成',
+          audio_rejected: '已停止此任务',
+        };
+        return title[job.stage] || cleanMessage(job.stage_label) || names[job.status] || '等待状态更新';
+      }
+      function cleanMessage(message) {
+        return String(message || '')
+          .replace(
+            /VoxCPM(?:2)?|MossFormer2|Whisper|Paraformer|Qwen3[-_ ]?(?:ASR|ForcedAligner)(?:-[\w.]+)?|FSMN[-_]VAD/gi,
+            '配音',
+          )
+          .replace(/HeyGem|duix\.avatar/gi, '视频处理')
+          .replace(/(?:NVIDIA\s+)?(?:CUDA|GPU)(?::\d+)?|显存/gi, '资源')
+          .replace(
+            /\b(?:https?:\/\/)?(?:localhost|[a-z0-9.-]+\.local)(?::\d+)?(?:\/[^\s，。；]*)?/gi,
+            '服务端',
+          )
+          .replace(/https?:\/\/[^\s，。；]+/gi, '服务端')
+          .replace(
+            /(?:[A-Za-z]:[\\\/]|\/(?:mnt|opt|home|tmp|var|root|usr|srv|code|data|app|models|media|etc|run|Users|Volumes)\/)[^\s，。；"']+/g,
+            '素材文件',
+          )
+          .replace(/\b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?\b/g, '服务端');
+      }
+      function readableLog(text) {
+        // Keep messages and time codes. Raw worker commands do not help the creator.
+        return String(text || '')
+          .split(/\r?\n/)
+          .filter(
+            (line) =>
+              !/(?:运行[：:]\s*|^|\s)(?:docker\s|ffmpeg\s|ffprobe\s|python(?:3)?\s|\/\S+\/python(?:3)?\s|Container\s+\S+)|^\s*(?:Traceback|File ["']\/)/i.test(
+                line,
+              ),
+          )
+          .map(cleanMessage)
+          .join('\n')
+          .trim();
+      }
+      function stepsFor(mode, job) {
+        const collection =
+          mode === 'tts'
+            ? ['检查素材', '生成声音', '复核配音']
+            : mode === 'video'
+              ? ['检查素材', '准备视频', '口型合成']
+              : ['检查素材', '生成声音', '准备视频', '口型合成'];
+        const group = {
+          validating: 0,
+          generating_audio: 1,
+          cleaning_audio: 1,
+          checking_audio_gate: 1,
+          analyzing_speech: 1,
+          sealing_audio: 1,
+          checking_sealed_speech: 1,
+          checking_storage: 2,
+          starting_video: 2,
+          rendering_video: 3,
+          checking_delivery: 3,
+          calibrating_picture: 3,
+          releasing_gpu: progressOf(job) >= 90 ? 3 : 1,
+        }[job?.stage];
+        let current = group;
+        if (mode === 'video' && group >= 2) current = group - 1;
+        if (
+          mode === 'tts' &&
+          ['checking_audio_gate', 'analyzing_speech', 'sealing_audio', 'checking_sealed_speech'].includes(
+            job?.stage,
+          )
+        )
+          current = 2;
+        const wrap = document.querySelector('.stage-steps');
+        [...wrap.children].forEach((el, i) => {
+          el.hidden = i >= collection.length;
+          el.textContent = collection[i] || '';
+          const active = job?.status === 'running' && current === i;
+          el.classList.toggle('active', active);
+          el.classList.toggle(
+            'passed',
+            job?.status === 'completed' || (job?.status === 'running' && i < current),
+          );
+          if (active) el.setAttribute('aria-current', 'step');
+          else el.removeAttribute('aria-current');
+        });
+        const bar = document.querySelector('.progress-track'),
+          pct = progressOf(job);
+        const hasTask = !!job;
+        $('progress-value').textContent = pct === null ? '' : Math.trunc(pct * 10) / 10 + '%';
+        $('progress-fill').style.width = pct === null ? '' : pct + '%';
+        bar.classList.toggle('indeterminate', pct === null && !!job && isRunning(job));
+        if (pct === null) bar.removeAttribute('aria-valuenow');
+        else bar.setAttribute('aria-valuenow', String(pct));
+        bar.hidden = pct === null && (!job || !isRunning(job));
+        const detail = currentStage(job);
+        $('stage-label').textContent = detail;
+        document.querySelector('.progress-label').hidden =
+          !hasTask || (pct === null && !job?.stage_label && !job?.stage && !isRunning(job));
+        if (detail)
+          bar.setAttribute(
+            'aria-valuetext',
+            detail + (pct !== null ? ' · ' + Math.trunc(pct * 10) / 10 + '%' : ''),
+          );
+        else bar.removeAttribute('aria-valuetext');
+      }
+      function resetResult() {
+        jobViewRequest++;
+        openingJob = null;
+        clearTimeout(state.pollTimer);
+        state.pollTimer = null;
+        state.currentJob = null;
+        state.currentWarning = '';
+        state.currentGate = null;
+        selectedTask = null;
+        result.dataset.status = 'idle';
+        shell.classList.remove('download-first');
+        for (const id of ['audio-review', 'video-preview', 'audio-box', 'downloads', 'logs', 'result-note'])
+          show(id, false);
+        clearMedia($('video-preview'));
+        clearMedia($('audio-preview'));
+        show('preview-empty', true);
+        $('downloads').replaceChildren();
+        errorAt('job-error', '');
+        $('status-text').textContent = names.idle;
+        $('log-text').textContent = '';
+        $('logs').open = false;
+        setBusy(Boolean(state.activeJob));
+        refreshSetup();
+      }
+      function showJob(job) {
+        const changed = job.id !== state.currentJob;
+        if (changed) {
+          $('logs').open = false;
+          $('log-text').textContent = '';
+          draftChanged = false;
+        }
+        state.currentJob = job.id;
+        selectedTask = job;
+        online = true;
+        renderAudioReview(job);
+        state.currentWarning = cleanMessage(job.cleanup_warning);
+        const running = isRunning(job);
+        if (running) {
+          state.activeJob = job.id;
+          activeStatus = job.status;
+        } else if (state.activeJob === job.id) {
+          state.activeJob = null;
+          activeStatus = '';
+        }
+        const phase = jobPhase(job);
+        result.dataset.status = phase;
+        setBusy(Boolean(state.activeJob));
+        show('setup-hint', false);
+        show('logs', true);
+        const statusText = names[phase] || '状态待更新';
+        if ($('status-text').textContent !== statusText) $('status-text').textContent = statusText;
+        stepsFor(job.mode, job);
+        const files = resultMedia(job);
+        const media = downloadMedia(job);
+        const isSpeech = job.mode === 'tts';
+        const title =
+          phase === 'failed'
+            ? '调整后可重新生成'
+            : phase === 'stopped'
+              ? '已停止生成'
+              : phase === 'audio_review_required'
+                ? '已保留配音'
+                : running
+                  ? job.status === 'queued'
+                    ? '排队中'
+                    : job.mode === 'tts'
+                      ? '正在制作配音'
+                      : ''
+                  : isSpeech && files.audio
+                    ? '配音已就绪'
+                    : phase === 'completed'
+                      ? isSpeech
+                        ? '配音暂不可用'
+                        : '成片暂不可用'
+                      : '等待任务更新';
+        $('preview-title').textContent = title;
+        const explanation =
+          phase === 'failed'
+            ? ''
+            : phase === 'completed'
+              ? files.audio && isSpeech
+                ? '可在下方试听或下载。'
+                : '请查看任务日志。'
+              : '';
+        $('preview-hint').textContent = explanation;
+        let summary = cleanMessage(job.error);
+        if (/insufficient_asr_script_coverage|final_script_span_not_verified/.test(summary))
+          summary = '配音与文稿未完全匹配，请核对读音、标点和句尾。';
+        if (
+          summary.length > 200 ||
+          /Traceback|docker compose|CUDA|\/mnt\/|\.py\b|safetensors|ffmpeg/i.test(summary)
+        )
+          summary = '处理未完成，请查看任务日志。';
+        errorAt('job-error', summary || (phase === 'failed' ? '请展开任务日志查看原因。' : ''));
+        show('video-preview', Boolean(files.video));
+        show('preview-empty', !files.video);
+        show('audio-box', Boolean(files.audio));
+        if (files.video) setMedia($('video-preview'), files.video);
+        else clearMedia($('video-preview'));
+        if (files.audio) setMedia($('audio-preview'), files.audio);
+        else clearMedia($('audio-preview'));
+        const downloads = $('downloads');
+        downloads.replaceChildren();
+        for (const [kind, url] of media) {
+          const link = element('a', 'download', kind === 'audio' ? '↓ 下载语音 WAV' : '↓ 下载视频 MP4');
+          link.href = url + (url.includes('?') ? '&' : '?') + 'download=true';
+          downloads.append(link);
+        }
+        show('downloads', !!media.length);
+        shell.classList.toggle('download-first', phase === 'completed' && !!media.length && !draftChanged);
+        const note = state.currentWarning
+          ? '清理有提示，请查看任务日志。'
+          : files.audio && running && !isSpeech
+            ? '试听可选，视频将自动合成。'
+            : '';
+        $('result-note').textContent = note;
+        show('result-note', !!note);
+        setStation();
+      }
+
+      function resultMedia(job) {
+        const a = job.artifacts || {},
+          video =
+            job.status === 'completed' && (!job.video_delivery || job.video_delivery.status === 'ready')
+              ? a.video
+              : null;
+        return { audio: a.audio || null, video: video || null };
+      }
+      function downloadMedia(job) {
+        const media = resultMedia(job);
+        return media.video
+          ? [['video', media.video]]
+          : media.audio && ['completed', 'failed', 'audio_review_required'].includes(job.status)
+            ? [['audio', media.audio]]
+            : [];
+      }
+
+      function schedulePoll(delay = 2000) {
+        clearTimeout(state.pollTimer);
+        state.pollTimer = setTimeout(poll, delay);
+      }
+      function renderAudioReview(job) {
+        const pending = job.status === 'audio_review_required';
+        state.currentGate = pending ? job.audio_gate : null;
+        show('audio-review', pending);
+        errorAt('audio-review-error', '');
+        const list = $('audio-review-reasons');
+        list.replaceChildren();
+        const clock = (value) => {
+          const s = Math.max(0, Number(value) || 0);
+          return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+        };
+        if (pending) {
+          for (const reason of job.audio_gate?.reasons || []) {
+            const ranges = (reason.items || []).filter((item) => Array.isArray(item.seconds));
+            const examples = ranges
+              .slice(0, 3)
+              .map((item) => clock(item.seconds[0]) + '–' + clock(item.seconds[1]))
+              .join('、');
+            list.append(
+              element(
+                'li',
+                '',
+                (cleanMessage(reason.message) || '这份配音需要试听确认。') +
+                  (examples ? ' 试听位置：' + examples + (ranges.length > 3 ? ' 等。' : '。') : ''),
+              ),
+            );
+          }
+        }
+        $('approve-audio').disabled = false;
+        $('reject-audio').disabled = false;
+      }
+      async function decideAudio(action) {
+        const id = state.currentJob,
+          gate = state.currentGate;
+        if (!id || !gate) return;
+        $('approve-audio').disabled = true;
+        $('reject-audio').disabled = true;
+        try {
+          const job = await request('/api/jobs/' + id + '/audio-review', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action,
+              audio_sha256: gate.audio_sha256,
+              receipt_fingerprint: gate.receipt_fingerprint,
+            }),
+          });
+          if (state.currentJob !== id) return;
+          showJob(job);
+          await refreshHistory();
+          if (isRunning(job)) schedulePoll(500);
+        } catch (error) {
+          errorAt('audio-review-error', error.message);
+          $('approve-audio').disabled = false;
+          $('reject-audio').disabled = false;
+        }
+      }
+      async function resumeLegacyJob() {
+        const id = state.currentJob;
+        if (!id) return;
+        $('approve-audio').disabled = true;
+        try {
+          const job = await request('/api/jobs/' + id + '/resume', { method: 'POST' });
+          if (state.currentJob !== id) return;
+          showJob(job);
+          await refreshHistory();
+          if (isRunning(job)) schedulePoll(500);
+        } catch (error) {
+          errorAt('audio-review-error', error.message);
+          $('approve-audio').disabled = false;
+        }
+      }
+      $('approve-audio').addEventListener('click', resumeLegacyJob);
+      $('reject-audio').addEventListener('click', () => decideAudio('reject'));
+      async function poll() {
+        const id = state.currentJob;
+        if (!id) return;
+        try {
+          const job = await request('/api/jobs/' + id);
+          if (state.currentJob !== id) return;
+          showJob(job);
+          if ($('logs').open || job.status === 'failed') await loadLogs();
+          if (isRunning(job)) schedulePoll();
+          else {
+            await refreshHistory();
+            await loadLogs();
+          }
+        } catch (error) {
+          if (state.currentJob !== id) return;
+          online = false;
+          setStation();
+          errorAt('job-error', error.message + ' 将自动重试。');
+          schedulePoll(5000);
+        }
+      }
+      async function loadLogs() {
+        const id = state.currentJob;
+        if (!id) return;
+        try {
+          const result = await request('/api/jobs/' + id + '/logs');
+          if (state.currentJob === id)
+            $('log-text').textContent =
+              (readableLog(result.text) || '任务已创建，等待日志。') +
+              (state.currentWarning ? '\n\n任务提示：' + state.currentWarning : '');
+        } catch (error) {
+          if (state.currentJob === id) $('log-text').textContent = error.message;
+        }
+      }
+      $('logs').addEventListener('toggle', () => {
+        if ($('logs').open) loadLogs();
+      });
+      async function openJob(id, fromHistory = false) {
+        const version = ++jobViewRequest;
+        openingJob = id;
+        clearTimeout(state.pollTimer);
+        try {
+          const job = await request('/api/jobs/' + id);
+          if (version !== jobViewRequest) return;
+          showJob(job);
+          await loadLogs();
+          if (version !== jobViewRequest) return;
+          if (isRunning(job)) schedulePoll();
+          if (fromHistory) {
+            navigate('studio');
+            focusResult();
+          }
+        } catch (error) {
+          if (version === jobViewRequest) errorAt('job-error', error.message);
+        } finally {
+          if (version === jobViewRequest) openingJob = null;
+        }
+      }
+      async function refreshHistory() {
+        const version = ++historyRequest;
+        try {
+          const rows = await request('/api/jobs');
+          if (version !== historyRequest) return;
+          const list = $('history');
+          $('clear-history').disabled = clearingHistory || !rows.length;
+          list.replaceChildren();
+          if (!rows.length) list.append(element('div', 'history-empty', '暂无任务'));
+          for (const job of rows.slice(0, 6)) {
+            const row = element('div', 'history-row'),
+              main = element('div', 'history-main');
+            main.append(
+              element('div', 'history-title', job.text_preview || '使用已有音频合成数字人'),
+              element(
+                'div',
+                'history-time',
+                (job.created_at
+                  ? new Date(job.created_at * 1000).toLocaleString('zh-CN', {
+                      month: '2-digit',
+                      day: '2-digit',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      hour12: false,
+                    })
+                  : '') +
+                  ' · ' +
+                  ({ pipeline: '文本转视频', tts: '仅语音', video: '音频转视频' }[job.mode] || job.mode),
+              ),
+            );
+            const status = element(
+              'span',
+              'history-state' +
+                (job.status === 'completed'
+                  ? ' success'
+                  : job.status === 'failed'
+                    ? ' failure'
+                    : isRunning(job)
+                      ? ' processing'
+                      : ''),
+              {
+                completed: '完成',
+                failed: '失败',
+                running: '生成中',
+                queued: '等待',
+                audio_review_required: '旧版暂停',
+              }[job.status] || job.status,
+            );
+            row.append(
+              main,
+              status,
+              action('查看', () => openJob(job.id, true), 'view-button'),
+            );
+            list.append(row);
+          }
+        } catch (error) {
+          if (version !== historyRequest) return;
+          $('clear-history').disabled = true;
+          $('history').textContent = '无法读取任务记录：' + error.message;
+        }
+      }
+      $('refresh-history').addEventListener('click', refreshHistory);
+      function mediaSize(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 ** 2) return (bytes / 1024).toFixed(2) + ' KiB';
+        if (bytes < 1024 ** 3) return (bytes / 1024 ** 2).toFixed(2) + ' MiB';
+        return (bytes / 1024 ** 3).toFixed(2) + ' GiB';
+      }
+      $('clear-history').addEventListener('click', async () => {
+        if (clearingHistory) return;
+        clearingHistory = true;
+        const button = $('clear-history');
+        button.disabled = true;
+        $('clear-label').textContent = '核对中…';
+        try {
+          const preview = await request('/api/jobs/history/media-preview', { method: 'POST' });
+          if (!preview.file_count && !preview.job_count) return notify('没有可清理的文件或已结束任务。');
+          const message =
+            '将永久删除服务器上的 ' +
+            preview.file_count +
+            ' 个生成文件，预计释放约 ' +
+            mediaSize(preview.estimated_bytes) +
+            '，并隐藏 ' +
+            preview.job_count +
+            ' 条已结束任务。文件删除后无法撤销。';
+          if (!(await confirmChange('永久清空已结束任务？', message, '永久清空'))) return;
+          $('clear-label').textContent = '清空中…';
+          const result = await request('/api/jobs/history/media-clear', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ confirm: 'permanently-delete-media', snapshot: preview.snapshot }),
+          });
+          const affected = [...result.cleared_ids, ...result.affected_ids];
+          if (affected.includes(state.currentJob) || affected.includes(openingJob)) resetResult();
+          notify(
+            '已删除 ' +
+              result.deleted_count +
+              ' 个文件（' +
+              mediaSize(result.deleted_bytes) +
+              '），失败 ' +
+              result.failed_count +
+              ' 个。' +
+              (result.metadata_failed_count
+                ? '另有 ' + result.metadata_failed_count + ' 条记录保存失败。'
+                : ''),
+          );
+        } catch (error) {
+          notify('清空失败：' + error.message);
+        } finally {
+          clearingHistory = false;
+          $('clear-label').textContent = '清空';
+          await refreshHistory();
+        }
+      });
+      async function syncActiveState() {
+        if (state.syncing) return;
+        state.syncing = true;
+        try {
+          const previous = state.activeJob,
+            config = await request('/api/config');
+          if (state.submitting || state.activeJob !== previous) return;
+          online = true;
+          readStylePolicy(config);
+          state.activeJob = config.active_job || null;
+          setBusy(Boolean(state.activeJob));
+          show('demo-button', Boolean(config.demo_available));
+          if (previous && !state.activeJob && !state.submitting) {
+            await refreshHistory();
+            if (state.currentJob === previous) await poll();
+          }
+          if (
+            state.activeJob &&
+            (!state.currentJob || state.activeJob !== previous) &&
+            !openingJob &&
+            !state.submitting
+          )
+            await openJob(state.activeJob);
+        } catch {
+          online = false;
+          setStation();
+        } finally {
+          state.syncing = false;
+        }
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          syncActiveState();
+          refreshProfiles();
+        }
+      });
+      setInterval(syncActiveState, 3000);
+      async function init() {
+        const requestedJob = new URLSearchParams(location.search).get('job');
+        renderVoiceCards();
+        renderAvatarCards();
+        try {
+          await checkRemoteSession();
+          await refreshProfiles();
+          const config = await request('/api/config');
+          online = true;
+          readStylePolicy(config);
+          state.activeJob = config.active_job || null;
+          setBusy(Boolean(state.activeJob));
+          show('demo-button', Boolean(config.demo_available));
+          if (requestedJob && /^[0-9a-f]{32}$/.test(requestedJob)) await openJob(requestedJob);
+          else if (state.activeJob) await openJob(state.activeJob);
+          else {
+            const rows = await request('/api/jobs');
+            if (rows.length) await openJob(rows[0].id);
+          }
+          await refreshHistory();
+          await syncActiveState();
+        } catch (error) {
+          online = false;
+          setStation();
+          errorAt('form-error', error.message);
+        }
+      }
+      refreshSetup();
+      init();
+    </script>
+  </body>
+</html>

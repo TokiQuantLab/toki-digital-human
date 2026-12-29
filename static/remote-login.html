@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" class="tq-night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>登录 · Toki 数字人工作室</title>
+  <link rel="icon" type="image/png" href="/static/logo.png">
+  <link rel="apple-touch-icon" href="/static/logo.png">
+  <link rel="stylesheet" href="/static/brand.css?v=night-20261229">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <div class="login-cover tq-panorama"><span class="tq-train" aria-hidden="true"></span></div>
+    <div class="login-body">
+      <a class="login-brand" href="/auth/login" aria-label="Toki 数字人工作室登录">
+        <img class="brand-logo" src="/static/logo.png" width="52" height="52" alt="TokiQuantLab">
+        <div><span class="eyebrow">TokiQuantLab</span><h1 class="brand">Toki 数字人工作室</h1></div>
+      </a>
+      <section aria-label="工作室登录">
+        <div id="login-error" class="error hidden" role="alert"></div>
+        <form action="/auth/login" method="post" autocomplete="on">
+          <label class="label" for="token">访问密钥</label>
+          <input id="token" name="token" type="password" required maxlength="512" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="输入访问密钥">
+          <label class="remember"><input id="remember" name="remember" type="checkbox" value="true"><span>在此设备保持登录 30 天</span></label>
+          <button class="generate" type="submit">登录工作室 →</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script>
+    const error = new URLSearchParams(window.location.search).get('error');
+    const messages = {invalid:'无法登录，请检查访问密钥后重试。',rate_limit:'尝试次数过多，请稍候再登录。'};
+    if (Object.prototype.hasOwnProperty.call(messages, error)) {
+      const box = document.getElementById('login-error');
+      box.textContent = messages[error];
+      box.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
