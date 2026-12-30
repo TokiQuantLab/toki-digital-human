@@ -15,7 +15,8 @@
   <a href="#work-from-a-mac">Mac client</a> ·
   <a href="./REMOTE-GUIDE.md">API</a> ·
   <a href="#faq">FAQ</a> ·
-  <a href="#contact">Contact</a>
+  <a href="#contact">Contact</a> ·
+  <a href="#follow-tokiquantlab">Follow</a>
 </p>
 
 **Toki Digital Human Studio** (Toki 数字人工作室) is an open-source, self-hosted **talking-head video generator** by [TokiQuantLab](https://github.com/TokiQuantLab). VoxCPM2 reads a script in your reference voice. HeyGem syncs the lips in your video to that speech. Download the MP4, export just the WAV narration, or use audio you already recorded.
@@ -152,3 +153,29 @@ If the studio helped you make your first video, consider giving it a star. For h
 
 - [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) turns financial news, an economic calendar and market data into a daily briefing image and a research page with source links.
 - [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) provides chart tools, batch orders and risk management in MetaTrader 5, with a demo for hedging-mode demo accounts.
+
+## Follow TokiQuantLab
+
+<p align="center">
+  <a href="https://x.com/TokiQuantLab" title="X · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/x.svg" alt="X" align="middle" width="42" height="56"></a><!--
+  --><a href="https://www.youtube.com/channel/UCK9r6sMiiBGEtDs6uxThi6Q/" title="YouTube · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/youtube.svg" alt="YouTube" align="middle" width="42" height="56"></a><!--
+  --><a href="https://space.bilibili.com/3747569207347394" title="Bilibili · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/bilibili.svg" alt="Bilibili" align="middle" width="42" height="56"></a><!--
+  --><a href="https://www.douyin.com/user/MS4wLjABAAAAow_MNvMKcLRH-HYJAa6gq2dOIw-Liuk1AJFRV6nOzZA" title="Douyin · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/douyin.svg" alt="Douyin" align="middle" width="42" height="56"></a><!--
+  --><a href="https://www.xiaohongshu.com/user/profile/6ac60af20000000013031001" title="Xiaohongshu · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/xiaohongshu.svg" alt="Xiaohongshu" align="middle" width="42" height="56"></a><!--
+  --><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/weixin-video.jpg" title="WeChat Channels · View QR code"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/channels.svg" alt="WeChat Channels" align="middle" width="42" height="56"></a>&#8288;<!--
+  --><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/weixin-official.jpg" title="WeChat Official Account · View QR code"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/weixin.svg" alt="WeChat Official Account" align="middle" width="42" height="56"></a><!--
+  --><a href="https://weibo.com/u/9160987478" title="Weibo · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/weibo.svg" alt="Weibo" align="middle" width="42" height="56"></a><!--
+  --><a href="https://www.zhihu.com/people/zhicdn9do2q" title="Zhihu · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/zhihu.svg" alt="Zhihu" align="middle" width="42" height="56"></a>&#8288;<!--
+  --><a href="https://www.kuaishou.com/profile/3x9zh9ybd2se929" title="Kuaishou · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/kuaishou.svg" alt="Kuaishou" align="middle" width="42" height="56"></a><!--
+  --><a href="https://www.toutiao.com/c/user/1958695689532571/" title="Toutiao · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/toutiao.svg" alt="Toutiao" align="middle" width="42" height="56"></a>&#8288;<!--
+  --><a href="https://author.baidu.com/home?app_id=1878384603898302" title="Baijiahao · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/baijiahao.svg" alt="Baijiahao" align="middle" width="42" height="56"></a>&#8288;<!--
+  --><a href="https://blog.csdn.net/TokiQuantLab" title="CSDN · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/csdn.svg" alt="CSDN" align="middle" width="42" height="56"></a><!--
+  --><a href="https://www.tiktok.com/@tokiquantlab" title="TikTok · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/tiktok.svg" alt="TikTok" align="middle" width="42" height="56"></a>&#8288;<!--
+  --><a href="https://www.instagram.com/tokiquantlab2/" title="Instagram · @tokiquantlab2"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/instagram.svg" alt="Instagram" align="middle" width="42" height="56"></a><!--
+  --><a href="https://www.threads.com/@tokiquantlab2" title="Threads · @tokiquantlab2"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/threads.svg" alt="Threads" align="middle" width="42" height="56"></a>&#8288;<!--
+  --><a href="https://www.facebook.com/tokiquantlab2/" title="Facebook · @tokiquantlab2"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/facebook.svg" alt="Facebook" align="middle" width="42" height="56"></a>&#8288;<!--
+  --><a href="https://www.linkedin.com/in/tokiquantlab/" title="LinkedIn · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/linkedin.svg" alt="LinkedIn" align="middle" width="42" height="56"></a>&#8288;<!--
+  --><a href="https://substack.com/@tokiquantlab" title="Substack · TokiQuantLab"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/social/substack.svg" alt="Substack" align="middle" width="42" height="56"></a>
+</p>
+
+<p align="center"><sub>Select the WeChat Channels or Official Account icon to view its QR code.</sub></p>
